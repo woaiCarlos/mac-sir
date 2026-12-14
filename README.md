@@ -1,12 +1,16 @@
 <div align="center">
 
+<p>
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
 <img src="Assets/logo.png" width="112" alt="mac-sir">
 
 # mac-sir
 
-**把 Apple TV 的 Siri Remote（A1962）变成 Mac 的遥控器。**
+**Turn an Apple TV Siri Remote (A1962) into a remote control for your Mac.**
 
-按键映射、触控板指针、边缘滚动、手势，还有按住 Siri 直接说话进系统听写——一个常驻菜单栏的小工具。
+Button mapping, a trackpad pointer, edge scrolling, gestures, and hold-to-talk that feeds the remote's microphone into system dictation — a small menu bar app.
 
 <p>
   <a href="https://github.com/woaiCarlos/mac-sir/releases/latest"><img src="https://img.shields.io/github/v/release/woaiCarlos/mac-sir?style=flat-square&label=release" alt="Release"></a>
@@ -16,77 +20,77 @@
   <a href="https://github.com/woaiCarlos/mac-sir/releases"><img src="https://img.shields.io/github/downloads/woaiCarlos/mac-sir/total?style=flat-square" alt="Downloads"></a>
 </p>
 
-<img src="Assets/screenshot.png" width="900" alt="mac-sir 设置窗口">
+<img src="Assets/screenshot.png" width="900" alt="mac-sir settings window">
 
 </div>
 
 ---
 
-## 功能一览
+## Features
 
-| 功能 | 说明 |
+| Feature | What it does |
 |---|---|
-| 按键映射 | 16 个按键各自映射到键盘按键、鼠标键、快捷键、一段文本、AppleScript、系统动作或启动某个 App |
-| 触控板指针 | 手指放上触摸面就移动指针，不用按压；速度、死区、曲线、轴向可调 |
-| 点击与拖拽 | 轻触左键、长按拖拽，中键 / 右键可绑到任意键上 |
-| 边缘滚动 | 触摸面一侧的窄条变成滚轮，带惯性，左右手和宽度可调 |
-| 手势 | 长按、双击、双键组合，每个手势可以给不同动作 |
-| 按 App 切换配置 | 前台 App 变化时自动切换映射集 |
-| 语音输入 | 按住 Siri 说话，遥控器麦克风的声音送进系统听写，文字落进当前输入框 |
-| 电量与连接岛 | 读 BLE 电池服务；遥控器连上时弹出一个材质胶囊（型号 + 电量），几秒后收起 |
-| 权限面板 | 输入监控 / 辅助功能 / 蓝牙的状态一眼可见，一键跳到系统设置 |
-| 诊断 | 抓包面板、按键学习、连接日志，排查"为什么没反应"用 |
+| Button mapping | Map each of the 16 buttons to a key press, a mouse button, a shortcut, a text snippet, an AppleScript, a system action, or launching an app |
+| Trackpad pointer | The cursor moves as soon as a finger rests on the surface — no press needed. Speed, dead zone, curve and axis are adjustable |
+| Click and drag | Tap for left click, press and hold to drag; middle and right click can be bound to any button |
+| Edge scrolling | A narrow strip on one side of the surface becomes a scroll wheel with momentum; side, width and handedness are configurable |
+| Gestures | Long press, double tap and two-button combos, each with its own action |
+| Per-app profiles | Mapping sets switch automatically when the frontmost app changes |
+| Voice input | Hold Siri and speak: the remote's microphone audio goes into system dictation and the text lands in the focused field |
+| Battery and connection island | Reads the BLE battery service; a material capsule (model + charge) pops up when the remote connects and dismisses after a few seconds |
+| Permissions panel | Input Monitoring / Accessibility / Bluetooth status at a glance, with one-click jumps to System Settings |
+| Diagnostics | Packet capture, button learning and connection log, for working out why a button does nothing |
 
-## 支持的设备
+## Supported hardware
 
 | | |
 |---|---|
-| 遥控器 | Apple TV Siri Remote 一代、二代（**A1962**，PID `0x0266` / `0x026D`） |
-| 系统 | macOS 13 Ventura 及以上 |
-| 架构 | Release 包是 Apple Silicon（arm64）；Intel Mac 可从源码构建 |
+| Remote | Apple TV Siri Remote, 1st and 2nd generation (**A1962**, PID `0x0266` / `0x026D`) |
+| System | macOS 13 Ventura or later |
+| Architecture | Release builds are Apple Silicon (arm64); Intel Macs can build from source |
 
-> A2854、A2540 等新代遥控器的输入报告格式不同，**不在支持范围内**。
+> Newer remotes such as A2854 and A2540 use a different input report format and are **not supported**.
 
-## 安装
+## Install
 
-1. 到 [Releases](https://github.com/woaiCarlos/mac-sir/releases/latest) 下载 `mac-sir-1.0.0.zip`
-2. 解压，把 `mac-sir.app` 拖进「应用程序」
-3. 首次打开：在 Finder 里**右键**点图标，选「打开」
+1. Download `mac-sir-1.0.0.zip` from [Releases](https://github.com/woaiCarlos/mac-sir/releases/latest)
+2. Unzip it and drag `mac-sir.app` into Applications
+3. First launch: **right-click** the icon in Finder and choose Open
 
-也可以先在终端去掉隔离标记：
+Or clear the quarantine flag from Terminal first:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/mac-sir.app
 open /Applications/mac-sir.app
 ```
 
-**为什么会被系统拦一下**：发布包是 ad-hoc 签名，没有 Apple 开发者证书，也没有经过公证。它不需要联网、不上传任何数据，源码就是这里这一份。
+**Why macOS pushes back**: the release build is ad-hoc signed — no Apple Developer certificate, no notarization. It needs no network access and uploads nothing; this repository is the entire source.
 
-### 首次启动
+### First run
 
-菜单栏出现图标后，按引导给这几项权限：
+Once the menu bar icon appears, grant these permissions as prompted:
 
-| 权限 | 用途 | 必需 |
+| Permission | Used for | Required |
 |---|---|---|
-| 输入监控 | 读遥控器的 HID 报告 | 是 |
-| 辅助功能 | 注入按键和鼠标事件 | 是 |
-| 蓝牙 | 读电量 | 否 |
-| 麦克风 / 语音识别 | 语音输入 | 否 |
+| Input Monitoring | Reading HID reports from the remote | Yes |
+| Accessibility | Injecting key and mouse events | Yes |
+| Bluetooth | Reading battery level | No |
+| Microphone / Speech Recognition | Voice input | No |
 
-给完权限如果没反应，退出 App 再打开一次——输入监控的授权要重启进程才生效。
+If nothing responds after granting them, quit and reopen the app — Input Monitoring approval only takes effect when the process starts.
 
-## 使用
+## Usage
 
-1. 用系统蓝牙把遥控器配对（系统设置 → 蓝牙）
-2. 菜单栏图标 → 打开设置，在「指针」页调速度，在「映射」页改按键
-3. 想给某个键换动作：映射页点那一行的动作 → 选类型（按键 / 鼠标 / 快捷键 / 文本 / 脚本 / 系统动作 / App）
-4. 不知道某个键的 usage：用「诊断」页的按键学习，按一下就把原始 usage 打出来
+1. Pair the remote in System Settings → Bluetooth
+2. Menu bar icon → Open Settings; tune speed on the Pointer tab and edit buttons on the Mapping tab
+3. To change what a button does, click its action on the Mapping tab and pick a type (key / mouse / shortcut / text / script / system action / app)
+4. If you do not know a button's usage code, use Button Learning on the Diagnostics tab: press it once and the raw usage is printed
 
-设置窗口的每个分区都能单独开关，默认只开了最基础的几项。
+Every section of the settings window has its own switch, and only the basics are on by default.
 
-## 从源码构建
+## Build from source
 
-需要 macOS 13+、Xcode 命令行工具（Swift 5.9+），不需要 Xcode 工程。
+You need macOS 13+ and the Xcode command line tools (Swift 5.9+). No Xcode project is required.
 
 ```bash
 git clone https://github.com/woaiCarlos/mac-sir.git
@@ -94,89 +98,89 @@ cd mac-sir
 swift build -c release
 ```
 
-打成 `.app`：
+To produce a `.app` bundle:
 
 ```bash
 scripts/build-app.sh
 open dist/mac-sir.app
 ```
 
-脚本默认 ad-hoc 签名。想用本机已有的签名身份（重建后辅助功能 / 输入监控的授权不会被清掉）：
+The script signs ad-hoc by default. To use a signing identity already on your machine, so that Accessibility and Input Monitoring grants survive a rebuild:
 
 ```bash
-A1962_SIGN_IDENTITY="你的本地签名身份" scripts/build-app.sh
+A1962_SIGN_IDENTITY="your local signing identity" scripts/build-app.sh
 ```
 
-仓库里不含任何钥匙串或证书。
+The repository contains no keychains or certificates.
 
-### 自检
+### Self-test
 
 ```bash
 swift run -c release remote-selftest
 ```
 
-覆盖 HID 报告解码、指针滤波、手势判定、动作映射、配置迁移等纯逻辑。全部通过时最后一行是 `all N checks passed`。
+Covers HID report decoding, pointer filtering, gesture detection, action mapping, config migration and other pure logic. On success the last line is `all N checks passed`.
 
-## 附加组件（可选）
+## Optional components
 
-### 虚拟麦克风（语音输入需要）
+### Virtual microphone (required for voice input)
 
 ```bash
-scripts/build-driver.sh            # 构建 dist/A1962Audio.driver
-sudo scripts/install-driver.sh     # 装进 /Library/Audio/Plug-Ins/HAL
-sudo scripts/uninstall-driver.sh   # 卸载
+scripts/build-driver.sh            # builds dist/A1962Audio.driver
+sudo scripts/install-driver.sh     # installs into /Library/Audio/Plug-Ins/HAL
+sudo scripts/uninstall-driver.sh   # removes it
 ```
 
-装好后系统里多一个音频输入设备，设置窗口「语音」页可以让系统听写用它。没有它，语音输入会退回用 Mac 自带麦克风。
+Once installed, a new audio input device appears and the Voice tab can point system dictation at it. Without it, voice input falls back to the Mac's built-in microphone.
 
-### HCI 抓包守护进程（调试用）
+### HCI capture daemon (debugging only)
 
 ```bash
 sudo scripts/install-hci-daemon.sh
 sudo scripts/uninstall-hci-daemon.sh
 ```
 
-以 root 按需调用 Apple 的 `packetlogger` 抓蓝牙包，通过 `/var/run/mac-sir/hci.sock` 交给 App 的抓包面板。不装也不影响其他功能。
+Calls Apple's `packetlogger` as root on demand and hands Bluetooth packets to the app's capture panel over `/var/run/mac-sir/hci.sock`. Everything else works without it.
 
-## 命令行
+## Command line
 
-`remote-cli` 用来单独验证链路，不启动界面：
+`remote-cli` validates the pipeline without starting the UI:
 
 ```bash
-remote-cli                 # 监听并打印按键和触摸事件
-remote-cli --learn         # 打印每次按下的原始 usage，写映射表时用
-remote-cli --probe-hid     # 打印遥控器的原始 HID 报告
-remote-cli --battery 8     # 读 8 秒电量
-remote-cli --seconds 60    # 60 秒后退出
+remote-cli                 # listen and print button and touch events
+remote-cli --learn         # print the raw usage of each press, for building mappings
+remote-cli --probe-hid     # print raw HID reports from the remote
+remote-cli --battery 8     # read the battery for 8 seconds
+remote-cli --seconds 60    # exit after 60 seconds
 ```
 
-完整参数见 [`Sources/RemoteCLI/main.swift`](Sources/RemoteCLI/main.swift) 顶部。
+Full options are listed at the top of [`Sources/RemoteCLI/main.swift`](Sources/RemoteCLI/main.swift).
 
-## 常见问题
+## FAQ
 
-**提示"Apple 无法验证"／打不开**
+**"Apple cannot verify" / the app will not open**
 
-这是未公证的正常表现。右键 →「打开」，或者系统设置 → 隐私与安全性 → 点「仍要打开」。也可以用上面的 `xattr` 命令。
+Expected for an un-notarized build. Right-click → Open, or go to System Settings → Privacy & Security and click "Open Anyway". The `xattr` command above works too.
 
-**给了权限还是没反应**
+**Permissions are granted but nothing happens**
 
-退出 App 再打开。输入监控的授权只在进程启动时读取。确认「权限」页里两项都是已授权。
+Quit the app and open it again. Input Monitoring approval is read only when the process starts. Check that both entries on the Permissions tab show as granted.
 
-**遥控器连不上**
+**The remote will not connect**
 
-先在系统蓝牙里配对并确认已连接；菜单栏面板「设备」里选中它。A1962 同时被系统 HID 和本 App 读取，不要同时开两个抓包工具。
+Pair it in Bluetooth settings and confirm it is connected, then select it under Device in the menu bar panel. macOS HID and this app both read the A1962, so do not run two capture tools at the same time.
 
-**语音输入没声音**
+**No audio on voice input**
 
-需要先装虚拟麦克风（见上）。装好后在「语音」页确认设备已就绪。
+Install the virtual microphone first (see above), then check that the Voice tab reports the device as ready.
 
-**更新版本后权限又要重新给**
+**Permission prompts again after an update**
 
-ad-hoc 签名的 App，每次重建 cdhash 都变，系统会当成新 App。用固定的签名身份构建（`A1962_SIGN_IDENTITY`）就不会。
+With ad-hoc signing the cdhash changes on every rebuild, so macOS treats it as a new app. Build with a fixed identity (`A1962_SIGN_IDENTITY`) and that stops.
 
-**支持别的 Apple TV 遥控器吗**
+**Do other Apple TV remotes work?**
 
-不支持。只做 A1962 这一代。
+No. Only the A1962 generation is supported.
 
 ## Star History
 
@@ -184,8 +188,8 @@ ad-hoc 签名的 App，每次重建 cdhash 都变，系统会当成新 App。用
   <img src="https://api.star-history.com/svg?repos=woaiCarlos/mac-sir&type=Date" alt="Star History Chart" width="620">
 </a>
 
-## 许可
+## License
 
-[MIT](LICENSE)。
+[MIT](LICENSE).
 
-Apple TV、Siri Remote 是 Apple Inc. 的商标。本项目与 Apple 无关，未获其背书。
+Apple TV and Siri Remote are trademarks of Apple Inc. This project is not affiliated with or endorsed by Apple.
