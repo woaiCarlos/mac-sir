@@ -2236,7 +2236,7 @@ expect(brokenOutcome.error != nil, "a broken script reports an error")
 // --- release notes ---------------------------------------------------------
 expect(!ReleaseNotes.entries.isEmpty, "there are release notes")
 expect(ReleaseNotes.entries.allSatisfy { !$0.changes.isEmpty }, "every version has at least one change")
-expectEqual(ReleaseNotes.entries.first?.version, "0.107.0", "the newest version comes first")
+expectEqual(ReleaseNotes.entries.first?.version, "1.0.1", "the newest version comes first")
 // The versions are in descending order, ignoring the grouped older entry.
 let numericVersions = ReleaseNotes.entries
     .map(\.version)

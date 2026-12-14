@@ -53,7 +53,7 @@ Button mapping, a trackpad pointer, edge scrolling, gestures, and hold-to-talk t
 
 ## Install
 
-1. Download `mac-sir-1.0.0.zip` from [Releases](https://github.com/woaiCarlos/mac-sir/releases/latest)
+1. Download `mac-sir-1.0.1.zip` from [Releases](https://github.com/woaiCarlos/mac-sir/releases/latest)
 2. Unzip it and drag `mac-sir.app` into Applications
 3. First launch: **right-click** the icon in Finder and choose Open
 

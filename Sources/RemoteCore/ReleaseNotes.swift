@@ -18,6 +18,9 @@ public enum ReleaseNotes {
 
     /// The versions, newest first.
     public static let entries: [Entry] = [
+        Entry(version: "1.0.1", changes: [
+            L("**界面跟随系统语言**：中文系统显示中文，其他系统显示英文；也可以在「系统设置 → 通用 → 语言与地区 → 应用程序」里给 mac-sir 单独指定语言。其余功能没有变化"),
+        ]),
         Entry(version: "0.107.0", changes: [
             L("**全模块又过了一遍**：这次既存问题也一起优化，交互也在范围内；仍然不破坏原有产品使用逻辑"),
             L("**按键学习页现在能走完**：原来要求 16 个按钮，其中 7 个这台遥控器根本发不出来，页面永远到不了「完成」；现在只要求遥控器真能发的 7 个，完成判据改成「一个不漏」"),

@@ -53,7 +53,7 @@
 
 ## 安装
 
-1. 到 [Releases](https://github.com/woaiCarlos/mac-sir/releases/latest) 下载 `mac-sir-1.0.0.zip`
+1. 到 [Releases](https://github.com/woaiCarlos/mac-sir/releases/latest) 下载 `mac-sir-1.0.1.zip`
 2. 解压，把 `mac-sir.app` 拖进「应用程序」
 3. 首次打开：在 Finder 里**右键**点图标，选「打开」
 

@@ -524,3 +524,4 @@
 "鼠标中键" = "Middle click";
 "鼠标右键" = "Right click";
 "鼠标左键" = "Left click";
+"**界面跟随系统语言**：中文系统显示中文，其他系统显示英文；也可以在「系统设置 → 通用 → 语言与地区 → 应用程序」里给 mac-sir 单独指定语言。其余功能没有变化" = "**The interface follows the system language**: a Chinese system gets Chinese and every other system gets English; a per-app language can also be set in System Settings → General → Language & Region → Applications. Nothing else changed";
