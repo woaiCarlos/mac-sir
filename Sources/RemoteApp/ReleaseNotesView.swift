@@ -7,7 +7,7 @@ struct ReleaseNotesView: View {
     let onClose: () -> Void
 
     var body: some View {
-        ThemeSheet(title: "版本说明") {
+        ThemeSheet(title: L("版本说明")) {
             // The list outgrew the fixed window many versions ago.  Without a
             // scroll view the window centres the overflow: the newest
             // versions are clipped away above the top edge and the close
@@ -33,7 +33,7 @@ struct ReleaseNotesView: View {
             .frame(maxHeight: .infinity)
         } footer: {
             Spacer(minLength: 0)
-            Button("关闭") { onClose() }
+            Button(L("关闭")) { onClose() }
                 .buttonStyle(ThemeSecondaryButtonStyle())
         }
         .frame(width: 520)

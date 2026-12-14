@@ -63,17 +63,17 @@ struct VoiceTabView: View {
     private var driverCard: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s12) {
             HStack(spacing: Theme.Space.s12) {
-                Text("虚拟麦克风")
+                Text(L("虚拟麦克风"))
                     .font(Theme.ui(Theme.Size.s16, .semibold))
                     .foregroundStyle(Theme.fg)
                     .tracking(-0.2)
                 ThemeChip(tone: driverInstalled ? .ok : .warn,
-                          text: driverInstalled ? "已安装" : "未安装")
+                          text: driverInstalled ? L("已安装") : L("未安装"))
                 Spacer(minLength: Theme.Space.s8)
-                Button("打开权限页…") { actions.openPermissions() }
+                Button(L("打开权限页…")) { actions.openPermissions() }
                     .buttonStyle(ThemeSecondaryButtonStyle())
             }
-            Text("装好后，按住 Siri 时遥控器的声音进「mac-sir」这支输入设备；要用它的应用自己在输入设备里选它。安装入口在「设置 → 权限」里，安装时 macOS 会要求管理员密码。")
+            Text(L("装好后，按住 Siri 时遥控器的声音进「mac-sir」这支输入设备；要用它的应用自己在输入设备里选它。安装入口在「设置 → 权限」里，安装时 macOS 会要求管理员密码。"))
                 .font(Theme.ui(Theme.Size.s12))
                 .foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -85,19 +85,19 @@ struct VoiceTabView: View {
     private var waveCard: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s12) {
             HStack(spacing: Theme.Space.s8) {
-                Text("实时波形")
+                Text(L("实时波形"))
                     .font(Theme.ui(Theme.Size.s16, .semibold))
                     .foregroundStyle(Theme.fg)
                     .tracking(-0.2)
                 Spacer(minLength: Theme.Space.s8)
                 ThemeDot(tone: level.isRecording ? .bad : .idle)
-                Text(level.isRecording ? "正在录音" : "没有语音输入")
+                Text(level.isRecording ? L("正在录音") : L("没有语音输入"))
                     .font(Theme.ui(Theme.Size.s12, .semibold))
                     .foregroundStyle(level.isRecording ? Theme.dangerInk : Theme.muted)
             }
             VoiceLevelWave(level: level.level, isRecording: level.isRecording)
                 .frame(height: 56)
-            Text("按住 Siri 说话时这条线跟着声音起伏；没有语音输入时它是一条直线。")
+            Text(L("按住 Siri 说话时这条线跟着声音起伏；没有语音输入时它是一条直线。"))
                 .font(Theme.ui(Theme.Size.s12))
                 .foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)

@@ -117,7 +117,7 @@ public enum SystemDictationPreferences {
         do {
             try process.run()
         } catch {
-            return (false, "无法运行 defaults：\(error.localizedDescription)")
+            return (false, L("无法运行 defaults：%@", error.localizedDescription))
         }
         // Read before waiting: a child that fills the pipe would block for
         // ever while the parent waits for it to exit.

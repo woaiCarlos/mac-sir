@@ -21,13 +21,13 @@ public enum SystemAction: String, Sendable, Equatable, Codable, Hashable, CaseIt
 
     public var title: String {
         switch self {
-        case .screenSaver: return "屏幕保护程序"
-        case .lockScreen: return "锁定屏幕"
-        case .missionControl: return "调度中心"
-        case .appExpose: return "应用窗口"
-        case .launchpad: return "启动台"
-        case .showDesktop: return "显示桌面"
-        case .spotlight: return "聚焦搜索"
+        case .screenSaver: return L("屏幕保护程序")
+        case .lockScreen: return L("锁定屏幕")
+        case .missionControl: return L("调度中心")
+        case .appExpose: return L("应用窗口")
+        case .launchpad: return L("启动台")
+        case .showDesktop: return L("显示桌面")
+        case .spotlight: return L("聚焦搜索")
         }
     }
 

@@ -539,14 +539,14 @@ struct ThemeButtonStatesPreview: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s12) {
             HStack(spacing: Theme.Space.s8) {
-                Button("主按钮") {}.buttonStyle(ThemePrimaryButtonStyle())
-                Button("次按钮") {}.buttonStyle(ThemeSecondaryButtonStyle())
-                Button("文字按钮") {}.buttonStyle(ThemeGhostButtonStyle())
+                Button(L("主按钮")) {}.buttonStyle(ThemePrimaryButtonStyle())
+                Button(L("次按钮")) {}.buttonStyle(ThemeSecondaryButtonStyle())
+                Button(L("文字按钮")) {}.buttonStyle(ThemeGhostButtonStyle())
             }
             HStack(spacing: Theme.Space.s8) {
-                Button("主按钮") {}.buttonStyle(ThemePrimaryButtonStyle()).disabled(true)
-                Button("次按钮") {}.buttonStyle(ThemeSecondaryButtonStyle()).disabled(true)
-                Button("文字按钮") {}.buttonStyle(ThemeGhostButtonStyle()).disabled(true)
+                Button(L("主按钮")) {}.buttonStyle(ThemePrimaryButtonStyle()).disabled(true)
+                Button(L("次按钮")) {}.buttonStyle(ThemeSecondaryButtonStyle()).disabled(true)
+                Button(L("文字按钮")) {}.buttonStyle(ThemeGhostButtonStyle()).disabled(true)
             }
         }
         .padding(Theme.Space.s16)
@@ -573,16 +573,16 @@ extension RemoteStatus {
 
     /// The word beside the dot.
     var captureState: String {
-        guard captureDaemonConnected else { return "未运行" }
-        guard let capture = captureStatus else { return "已连接" }
+        guard captureDaemonConnected else { return L("未运行") }
+        guard let capture = captureStatus else { return L("已连接") }
         switch capture.toolState {
-        case .running: return "运行中"
-        case .starting: return "启动中"
-        case .standby: return "按需待命"
-        case .exited: return "已退出"
+        case .running: return L("运行中")
+        case .starting: return L("启动中")
+        case .standby: return L("按需待命")
+        case .exited: return L("已退出")
         // The tool is missing, not the daemon: "未安装" read as if the
         // daemon itself were not installed.
-        case .missing: return "找不到抓包工具"
+        case .missing: return L("找不到抓包工具")
         }
     }
 
@@ -704,7 +704,7 @@ struct ThemeSwitchRow: View {
                 .toggleStyle(.switch)
                 .tint(Theme.accent)
                 .frame(minHeight: Theme.hitHeight)
-            Text(state ?? (isOn ? "开" : "关"))
+            Text(state ?? (isOn ? L("开") : L("关")))
                 .font(Theme.ui(Theme.Size.s12))
                 .foregroundStyle(Theme.muted)
         }

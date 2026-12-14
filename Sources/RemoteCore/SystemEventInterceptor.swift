@@ -152,7 +152,7 @@ public final class SystemEventInterceptor: @unchecked Sendable {
                                            callback: Self.callback,
                                            userInfo: refcon) else {
             lock.lock()
-            failure = "CGEventTapCreate 返回空（需要「输入监控」与「辅助功能」授权）"
+            failure = L("CGEventTapCreate 返回空（需要「输入监控」与「辅助功能」授权）")
             lock.unlock()
             return false
         }
@@ -162,7 +162,7 @@ public final class SystemEventInterceptor: @unchecked Sendable {
             // instead of leaking one tap per attempt.
             CFMachPortInvalidate(port)
             lock.lock()
-            failure = "CFMachPortCreateRunLoopSource 失败"
+            failure = L("CFMachPortCreateRunLoopSource 失败")
             lock.unlock()
             return false
         }

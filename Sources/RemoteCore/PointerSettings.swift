@@ -13,8 +13,8 @@ public enum EdgeScrollEdge: String, Sendable, Equatable, Codable, CaseIterable {
 
     public var title: String {
         switch self {
-        case .top: return "上边缘"
-        case .bottom: return "下边缘"
+        case .top: return L("上边缘")
+        case .bottom: return L("下边缘")
         }
     }
 }

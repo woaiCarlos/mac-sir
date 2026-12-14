@@ -80,7 +80,7 @@ struct EdgeScrollBandsDiagram: View {
                     .frame(width: sideW, height: topH)
                     .offset(x: width - sideW, y: 0)
 
-                Text("顶部滑动 \(percent(top))")
+                Text(L("顶部滑动 %@", percent(top)))
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(Glass.text)
                     .lineLimit(1)
@@ -88,14 +88,14 @@ struct EdgeScrollBandsDiagram: View {
                     .frame(width: middleW, height: topH)
                     .offset(x: sideW, y: 0)
 
-                Text("侧带\n\(percent(side))")
+                Text(L("侧带\n%@", percent(side)))
                     .font(.system(size: 10, weight: .semibold))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(Glass.text)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                     .frame(width: sideW, height: height)
-                Text("侧带\n\(percent(side))")
+                Text(L("侧带\n%@", percent(side)))
                     .font(.system(size: 10, weight: .semibold))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(Glass.text)
@@ -105,7 +105,7 @@ struct EdgeScrollBandsDiagram: View {
                     .offset(x: width - sideW, y: 0)
 
                 VStack(spacing: 2) {
-                    Text("指针区")
+                    Text(L("指针区"))
                         .font(.system(size: 12, weight: .semibold))
                     Text(percent(pointerShare))
                         .font(.system(size: 11, weight: .medium))
@@ -127,22 +127,22 @@ struct EdgeScrollBandsDiagram: View {
     private var legend: some View {
         VStack(alignment: .leading, spacing: 6) {
             row(tint: Glass.orange,
-                title: "顶部滑动",
-                detail: "占高度 \(percent(top))，整条宽",
-                note: "横着划 = 横向滚动")
+                title: L("顶部滑动"),
+                detail: L("占高度 %@，整条宽", percent(top)),
+                note: L("横着划 = 横向滚动"))
             row(tint: Glass.blue,
-                title: "两条侧带",
-                detail: "各占宽度 \(percent(side))，整条高",
-                note: "竖着划 = 纵向滚动")
+                title: L("两条侧带"),
+                detail: L("各占宽度 %@，整条高", percent(side)),
+                note: L("竖着划 = 纵向滚动"))
             row(tint: Glass.purple,
-                title: "两个上角",
-                detail: "两块都占（\(percent(overlapShare))）",
-                note: "横着划归顶部，竖着划归侧带")
+                title: L("两个上角"),
+                detail: L("两块都占（%@）", percent(overlapShare)),
+                note: L("横着划归顶部，竖着划归侧带"))
             row(tint: Glass.cardRaised,
-                title: "指针区",
-                detail: "面积 \(percent(pointerShare))",
-                note: "移动指针")
-            Text("方向不匹配任何一块时也移动指针；只有从带里起手的接触才归带。")
+                title: L("指针区"),
+                detail: L("面积 %@", percent(pointerShare)),
+                note: L("移动指针"))
+            Text(L("方向不匹配任何一块时也移动指针；只有从带里起手的接触才归带。"))
                 .font(.caption)
                 .foregroundStyle(Glass.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)

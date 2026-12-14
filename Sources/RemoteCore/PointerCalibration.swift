@@ -17,8 +17,8 @@ public enum PointerCalibration {
 
         public var title: String {
             switch self {
-            case .up: return "向上划"
-            case .right: return "向右划"
+            case .up: return L("向上划")
+            case .right: return L("向右划")
             }
         }
     }

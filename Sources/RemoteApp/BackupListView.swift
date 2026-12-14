@@ -20,16 +20,16 @@ final class BackupListModel: ObservableObject {
             entries = try store.list()
         } catch {
             entries = []
-            message = "读不到备份目录：\(error.localizedDescription)"
+            message = L("读不到备份目录：%@", error.localizedDescription)
         }
     }
 
     func backup(_ configuration: MappingConfiguration) {
         do {
             let url = try store.write(configuration)
-            message = "已备份为 \(url.lastPathComponent)"
+            message = L("已备份为 %@", url.lastPathComponent)
         } catch {
-            message = "备份失败：\(error.localizedDescription)"
+            message = L("备份失败：%@", error.localizedDescription)
         }
         refresh()
     }
@@ -38,7 +38,7 @@ final class BackupListModel: ObservableObject {
         do {
             return try store.load(entry)
         } catch {
-            message = "读不了 \(entry.name)：\(error.localizedDescription)"
+            message = L("读不了 %@：%@", entry.name, error.localizedDescription)
             return nil
         }
     }
@@ -46,9 +46,9 @@ final class BackupListModel: ObservableObject {
     func delete(_ entry: BackupEntry) {
         do {
             try store.delete(entry)
-            message = "已删除 \(entry.name)"
+            message = L("已删除 %@", entry.name)
         } catch {
-            message = "删除失败：\(error.localizedDescription)"
+            message = L("删除失败：%@", error.localizedDescription)
         }
         refresh()
     }
@@ -64,23 +64,23 @@ struct BackupListView: View {
     var onClose: () -> Void
 
     var body: some View {
-        ThemeSheet(title: "配置备份") {
+        ThemeSheet(title: L("配置备份")) {
             VStack(alignment: .leading, spacing: Theme.Space.s8) {
                 HStack {
-                    Text("每次导入或恢复前都会自动备份一份；这里可以恢复或删除任意一份。")
+                    Text(L("每次导入或恢复前都会自动备份一份；这里可以恢复或删除任意一份。"))
                         .font(Theme.ui(Theme.Size.s12))
                         .foregroundStyle(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: Theme.Space.s8)
-                    Button("立即备份") { model.backup(current()) }
+                    Button(L("立即备份")) { model.backup(current()) }
                         .buttonStyle(ThemeSecondaryButtonStyle())
                 }
                 if model.entries.isEmpty {
-                    Text("还没有备份。")
+                    Text(L("还没有备份。"))
                         .font(Theme.ui(Theme.Size.s14))
                         .foregroundStyle(Theme.muted)
                 } else {
-                    Text("共 \(model.entries.count) 份，下面的列表可以滚动。")
+                    Text(L("共 %lld 份，下面的列表可以滚动。", model.entries.count))
                         .font(Theme.ui(Theme.Size.s12))
                         .foregroundStyle(Theme.muted)
                     // The list scrolls: the window has a fixed height, and a
@@ -99,9 +99,9 @@ struct BackupListView: View {
                                             .foregroundStyle(Theme.muted)
                                     }
                                     Spacer(minLength: Theme.Space.s8)
-                                    Button("恢复") { restore(entry) }
+                                    Button(L("恢复")) { restore(entry) }
                                         .buttonStyle(ThemeGhostButtonStyle())
-                                    Button("删除") { model.delete(entry) }
+                                    Button(L("删除")) { model.delete(entry) }
                                         .buttonStyle(ThemeGhostButtonStyle())
                                 }
                                 .frame(minHeight: Theme.hitHeight)
@@ -119,7 +119,7 @@ struct BackupListView: View {
             }
         } footer: {
             Spacer(minLength: 0)
-            Button("关闭", action: onClose)
+            Button(L("关闭"), action: onClose)
                 .buttonStyle(ThemeSecondaryButtonStyle())
         }
         .frame(width: 520, alignment: .leading)
@@ -137,7 +137,7 @@ struct BackupListView: View {
         mappings.importConfiguration(configuration)
         profiles.replaceAll(configuration.profiles)
         pointer.settings = configuration.pointer.clamped
-        model.message = "已恢复 \(entry.name)"
+        model.message = L("已恢复 %@", entry.name)
         model.refresh()
     }
 }

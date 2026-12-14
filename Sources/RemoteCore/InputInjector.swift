@@ -318,7 +318,7 @@ public struct InputInjector: Sendable {
     public static func runScript(_ source: String) -> (result: String?, error: String?) {
         var error: NSDictionary?
         guard let script = NSAppleScript(source: source) else {
-            return (nil, "无法编译脚本")
+            return (nil, L("无法编译脚本"))
         }
         let descriptor = script.executeAndReturnError(&error)
         if let error {

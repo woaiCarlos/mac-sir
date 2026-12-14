@@ -1,6 +1,7 @@
 import AppKit
 import Darwin
 import Foundation
+import RemoteCore
 
 /// Runs a command with an administrator password and reports what happened.
 ///
@@ -22,7 +23,7 @@ enum PrivilegedInstall {
     private static let logFileChangedExit = 77
 
     /// What the user is told when the log file was swapped.
-    private static let logFileChangedMessage = "安装日志文件被替换，安装没有执行"
+    private static let logFileChangedMessage = L("安装日志文件被替换，安装没有执行")
 
     /// Whether an installer is running right now.
     ///
@@ -66,14 +67,14 @@ enum PrivilegedInstall {
     static func run(command: String, completion: @escaping (String?) -> Void) {
         // Only one installer at a time.
         guard claim() else {
-            DispatchQueue.main.async { completion("已经有另一个安装在进行，请等它结束再试") }
+            DispatchQueue.main.async { completion(L("已经有另一个安装在进行，请等它结束再试")) }
             return
         }
         let logFile = makeLogFile()
         guard let identity = FileIdentity(of: logFile) else {
             release()
             try? FileManager.default.removeItem(at: logFile)
-            DispatchQueue.main.async { completion("无法准备安装日志文件") }
+            DispatchQueue.main.async { completion(L("无法准备安装日志文件")) }
             return
         }
         // "do shell script" only says that the command failed, not why, so
@@ -98,7 +99,7 @@ enum PrivilegedInstall {
                 DispatchQueue.main.async {
                     release()
                     try? FileManager.default.removeItem(at: logFile)
-                    completion("无法编译安装脚本")
+                    completion(L("无法编译安装脚本"))
                 }
                 return
             }

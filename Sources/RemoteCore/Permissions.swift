@@ -40,10 +40,10 @@ public enum VoiceAuthorization: String, Sendable, Equatable {
 
     public var title: String {
         switch self {
-        case .notDetermined: return "未询问"
-        case .denied: return "已拒绝"
-        case .restricted: return "受限制"
-        case .authorized: return "已授权"
+        case .notDetermined: return L("未询问")
+        case .denied: return L("已拒绝")
+        case .restricted: return L("受限制")
+        case .authorized: return L("已授权")
         }
     }
 }
@@ -188,7 +188,7 @@ public enum Permissions {
         do {
             try process.run()
         } catch {
-            return (false, "无法运行 tccutil：\(error.localizedDescription)")
+            return (false, L("无法运行 tccutil：%@", error.localizedDescription))
         }
         // Read before waiting: a child that fills the pipe would block for
         // ever while the parent waits for it to exit.
@@ -215,7 +215,7 @@ public enum Permissions {
         let text = String(decoding: data + errorBox.get(), as: UTF8.self)
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let succeeded = process.terminationStatus == 0
-        return (succeeded, text.isEmpty ? (succeeded ? "已重置" : "重置失败") : text)
+        return (succeeded, text.isEmpty ? (succeeded ? L("已重置") : L("重置失败")) : text)
     }
 
     // MARK: - Deep links

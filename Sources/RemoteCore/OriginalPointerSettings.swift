@@ -307,17 +307,17 @@ public final class OriginalPointerSettingsStore: ObservableObject {
                 if defaults.object(forKey: OriginalPointerSettingsStorage.sensitivityKey) == nil,
                    let sensitivity = values.sensitivity {
                     loaded.sensitivity = sensitivity
-                    parts.append(String(format: "灵敏度 %.2f", sensitivity))
+                    parts.append(String(format: L("灵敏度 %.2f"), sensitivity))
                 }
                 if defaults.object(forKey: OriginalPointerSettingsStorage.responseKey) == nil,
                    let response = values.response {
                     loaded.response = response
-                    parts.append("响应 " + response.rawValue)
+                    parts.append(L("响应 ") + L(response.rawValue))
                 }
                 if defaults.object(forKey: OriginalPointerSettingsStorage.postClickFreezeKey) == nil,
                    let freeze = values.postClickFreeze {
                     loaded.postClickFreeze = freeze
-                    parts.append(String(format: "点击冻结 %.2f 秒", freeze))
+                    parts.append(String(format: L("点击冻结 %.2f 秒"), freeze))
                 }
                 if !parts.isEmpty {
                     summary = parts.joined(separator: "、")
@@ -334,7 +334,7 @@ public final class OriginalPointerSettingsStore: ObservableObject {
             if defaults.object(forKey: OriginalPointerSettingsStorage.deadzoneKey) != nil,
                loaded.deadzone != OriginalPointerSettings.defaults.deadzone {
                 loaded.deadzone = OriginalPointerSettings.defaults.deadzone
-                summary = (summary.map { $0 + "、" } ?? "") + "防抖死区改回 0.001"
+                summary = (summary.map { $0 + "、" } ?? "") + L("防抖死区改回 0.001")
                 defaults.set(summary, forKey: OriginalPointerSettingsStorage.importedSummaryKey)
             }
         }

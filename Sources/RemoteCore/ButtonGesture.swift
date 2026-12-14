@@ -56,9 +56,9 @@ public enum ActionDelivery: String, CaseIterable, Codable, Sendable {
 
     public var title: String {
         switch self {
-        case .once: return "单次触发"
-        case .hold: return "松开触发"
-        case .direct: return "直接映射"
+        case .once: return L("单次触发")
+        case .hold: return L("松开触发")
+        case .direct: return L("直接映射")
         }
     }
 }

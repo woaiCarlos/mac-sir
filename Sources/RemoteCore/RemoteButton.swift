@@ -42,23 +42,23 @@ extension RemoteButton {
     /// Human readable label used by the UI layer.
     public var title: String {
         switch self {
-        case .up: return "向上"
-        case .down: return "向下"
-        case .left: return "向左"
-        case .right: return "向右"
-        case .select: return "确认"
-        case .home: return "TV / 控制中心"
-        case .back: return "返回"
+        case .up: return L("向上")
+        case .down: return L("向下")
+        case .left: return L("向左")
+        case .right: return L("向右")
+        case .select: return L("确认")
+        case .home: return L("TV / 控制中心")
+        case .back: return L("返回")
         case .menu: return "Menu"
-        case .siri: return "Siri / 麦克风"
-        case .playPause: return "播放 / 暂停"
-        case .rewind: return "上一首"
-        case .fastForward: return "下一首"
-        case .volumeUp: return "音量加"
-        case .volumeDown: return "音量减"
-        case .mute: return "静音"
-        case .tvPower: return "电源"
-        case .unknown: return "未知"
+        case .siri: return L("Siri / 麦克风")
+        case .playPause: return L("播放 / 暂停")
+        case .rewind: return L("上一首")
+        case .fastForward: return L("下一首")
+        case .volumeUp: return L("音量加")
+        case .volumeDown: return L("音量减")
+        case .mute: return L("静音")
+        case .tvPower: return L("电源")
+        case .unknown: return L("未知")
         }
     }
 

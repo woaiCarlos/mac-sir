@@ -60,15 +60,15 @@ struct HCIPanelView: View {
     }
 
     var body: some View {
-        ThemeSheet(title: "HCI 面板") {
+        ThemeSheet(title: L("HCI 面板")) {
             VStack(alignment: .leading, spacing: Theme.Space.s8) {
                 HStack {
-                    Text("共 \(model.log.total) 个报文，其中 ACL \(model.log.aclCount) 个；显示最近 \(shownCount) 条。")
+                    Text(L("共 %lld 个报文，其中 ACL %lld 个；显示最近 %lld 条。", model.log.total, model.log.aclCount, shownCount))
                         .font(Theme.ui(Theme.Size.s12))
                         .foregroundStyle(Theme.muted)
                     Spacer(minLength: Theme.Space.s8)
                     ThemeChip(tone: model.isConnected ? .ok : .warn,
-                              text: model.isConnected ? "守护进程已连接" : "守护进程未连接")
+                              text: model.isConnected ? L("守护进程已连接") : L("守护进程未连接"))
                 }
                 // The empty state sits outside the scroll view: the log
                 // keeps every packet the daemon ever sent, so controls that
@@ -105,10 +105,10 @@ struct HCIPanelView: View {
                 )
             }
         } footer: {
-            Button("清空") { model.clear() }
+            Button(L("清空")) { model.clear() }
                 .buttonStyle(ThemeGhostButtonStyle())
             Spacer(minLength: 0)
-            Button("关闭", action: onClose)
+            Button(L("关闭"), action: onClose)
                 .buttonStyle(ThemeSecondaryButtonStyle())
         }
         .frame(width: 640, alignment: .leading)
@@ -122,20 +122,20 @@ private extension HCIPanelView {
         VStack(alignment: .leading, spacing: Theme.Space.s8) {
             if model.isConnected {
                 if model.log.entries.isEmpty {
-                    Text("还没有报文。")
+                    Text(L("还没有报文。"))
                         .font(Theme.mono())
                         .foregroundStyle(Theme.muted)
                 }
             } else {
-                Text("抓包守护进程没有运行。装上之后这里会显示遥控器的蓝牙报文。")
+                Text(L("抓包守护进程没有运行。装上之后这里会显示遥控器的蓝牙报文。"))
                     .font(Theme.ui(Theme.Size.s12))
                     .foregroundStyle(Theme.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: Theme.Space.s8) {
-                    Button("打开权限页…") { actions.openPermissions() }
+                    Button(L("打开权限页…")) { actions.openPermissions() }
                         .buttonStyle(ThemeSecondaryButtonStyle())
                 }
-                Text("安装入口在「设置 → 权限」里，安装时 macOS 会要求管理员密码。")
+                Text(L("安装入口在「设置 → 权限」里，安装时 macOS 会要求管理员密码。"))
                     .font(Theme.ui(Theme.Size.s12))
                     .foregroundStyle(Theme.muted)
                     .fixedSize(horizontal: false, vertical: true)

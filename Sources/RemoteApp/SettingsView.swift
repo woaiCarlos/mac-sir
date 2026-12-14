@@ -65,25 +65,25 @@ struct SettingsView: View {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .dashboard: return "总览"
-            case .mapping: return "映射"
-            case .pointer: return "指针"
-            case .scroll: return "滚轮"
-            case .voice: return "语音"
-            case .permissions: return "权限"
-            case .diagnostics: return "诊断"
+            case .dashboard: return L("总览")
+            case .mapping: return L("映射")
+            case .pointer: return L("指针")
+            case .scroll: return L("滚轮")
+            case .voice: return L("语音")
+            case .permissions: return L("权限")
+            case .diagnostics: return L("诊断")
             }
         }
         /// The one line under the page title.
         var subtitle: String {
             switch self {
-            case .dashboard: return "遥控器与功能的实时状态"
-            case .mapping: return "每个按键的动作、长按、双击、三击与组合键"
-            case .pointer: return "触摸面怎么移动指针"
-            case .scroll: return "边缘滚动、动量与网页后退前进"
-            case .voice: return "Typeless、系统听写与虚拟麦克风"
-            case .permissions: return "系统授权、安装、启动与电源"
-            case .diagnostics: return "设备、抓包与最近事件"
+            case .dashboard: return L("遥控器与功能的实时状态")
+            case .mapping: return L("每个按键的动作、长按、双击、三击与组合键")
+            case .pointer: return L("触摸面怎么移动指针")
+            case .scroll: return L("边缘滚动、动量与网页后退前进")
+            case .voice: return L("Typeless、系统听写与虚拟麦克风")
+            case .permissions: return L("系统授权、安装、启动与电源")
+            case .diagnostics: return L("设备、抓包与最近事件")
             }
         }
         var icon: String {
@@ -295,15 +295,15 @@ private struct StatusChips: View {
                            accessibility: permissionStates.accessibility)
         HStack(spacing: Theme.Space.s8) {
             ThemeChip(tone: status.isConnected ? .ok : .warn,
-                      text: status.isConnected ? "已连接" : "未连接")
+                      text: status.isConnected ? L("已连接") : L("未连接"))
             if let battery = status.battery {
-                ThemeChip(tone: .idle, text: "电量 \(battery.summary)")
+                ThemeChip(tone: .idle, text: L("电量 %@", battery.summary))
             }
             ThemeChip(tone: permissions.inputMonitoring ? .ok : .warn,
-                      text: permissions.inputMonitoring ? "输入监控已授权" : "输入监控未授权")
+                      text: permissions.inputMonitoring ? L("输入监控已授权") : L("输入监控未授权"))
             ThemeChip(tone: permissions.accessibility ? .ok : .warn,
-                      text: permissions.accessibility ? "辅助功能已授权" : "辅助功能未授权")
-            ThemeChip(tone: status.captureTone, text: "抓包守护" + status.captureState)
+                      text: permissions.accessibility ? L("辅助功能已授权") : L("辅助功能未授权"))
+            ThemeChip(tone: status.captureTone, text: L("抓包守护") + status.captureState)
         }
     }
 }
@@ -470,17 +470,17 @@ struct ActionPickerRow: View {
                     } label: {
                         HStack(spacing: Theme.Space.s8) {
                             ThemeDot(tone: .bad)
-                            Text("正在录制…")
+                            Text(L("正在录制…"))
                         }
                     }
                     .buttonStyle(ThemeSecondaryButtonStyle())
-                    .help("点击取消录制")
+                    .help(L("点击取消录制"))
                 } else {
                     Menu {
-                        Button("录制快捷键…") { startRecording() }
-                        Button("输入文字…") { promptForText() }
-                        Button("启动应用…") { promptForApplication() }
-                        Button("运行脚本…") { promptForScript() }
+                        Button(L("录制快捷键…")) { startRecording() }
+                        Button(L("输入文字…")) { promptForText() }
+                        Button(L("启动应用…")) { promptForApplication() }
+                        Button(L("运行脚本…")) { promptForScript() }
                     } label: {
                         // An icon and the word: the old label was a bare word
                         // in a box and read as a second button rather than as
@@ -490,7 +490,7 @@ struct ActionPickerRow: View {
                         // image (a chevron) would be dropped without a word.
                         HStack(spacing: Theme.Space.s4) {
                             Image(systemName: "ellipsis.circle")
-                            Text("更多")
+                            Text(L("更多"))
                         }
                         .font(Theme.ui(Theme.Size.s14, .semibold))
                         .foregroundStyle(Theme.fg)
@@ -507,7 +507,7 @@ struct ActionPickerRow: View {
                     }
                     .menuStyle(.borderlessButton)
                     .menuIndicator(.hidden)
-                    .help("录制快捷键、输入文字、启动应用或运行脚本")
+                    .help(L("录制快捷键、输入文字、启动应用或运行脚本"))
                 }
             } else {
                 if recorder.isRecording || previewRecording {
@@ -516,25 +516,25 @@ struct ActionPickerRow: View {
                     } label: {
                         HStack(spacing: Theme.Space.s8) {
                             ThemeDot(tone: .bad)
-                            Text("正在录制…")
+                            Text(L("正在录制…"))
                         }
                     }
                     .buttonStyle(ThemeSecondaryButtonStyle())
-                    .help("点击取消录制")
+                    .help(L("点击取消录制"))
                 } else {
-                    Button("录制") { startRecording() }
+                    Button(L("录制")) { startRecording() }
                         .buttonStyle(ThemeSecondaryButtonStyle())
-                        .help("按下要录制的快捷键，Esc 取消")
+                        .help(L("按下要录制的快捷键，Esc 取消"))
                 }
-                Button("文本…") { promptForText() }
+                Button(L("文本…")) { promptForText() }
                     .buttonStyle(ThemeSecondaryButtonStyle())
-                    .help("绑定一段直接打出或粘贴的文字")
-                Button("应用…") { promptForApplication() }
+                    .help(L("绑定一段直接打出或粘贴的文字"))
+                Button(L("应用…")) { promptForApplication() }
                     .buttonStyle(ThemeSecondaryButtonStyle())
-                    .help("绑定一个要启动的应用")
-                Button("脚本…") { promptForScript() }
+                    .help(L("绑定一个要启动的应用"))
+                Button(L("脚本…")) { promptForScript() }
                     .buttonStyle(ThemeSecondaryButtonStyle())
-                    .help("绑定一段按下按键时运行的 AppleScript")
+                    .help(L("绑定一段按下按键时运行的 AppleScript"))
             }
         }
         // A recorder that stays alive on a page nobody is looking at keeps
@@ -554,7 +554,7 @@ struct ActionPickerRow: View {
     private func promptForScript() {
         let alert = NSAlert()
         alert.messageText = "AppleScript"
-        alert.informativeText = "按下绑定的按键时运行这段脚本。"
+        alert.informativeText = L("按下绑定的按键时运行这段脚本。")
         let frame = NSRect(x: 0, y: 0, width: 380, height: 200)
         let scroll = NSScrollView(frame: frame)
         let textView = NSTextView(frame: frame)
@@ -564,8 +564,8 @@ struct ActionPickerRow: View {
         scroll.documentView = textView
         scroll.hasVerticalScroller = true
         alert.accessoryView = scroll
-        alert.addButton(withTitle: "好")
-        alert.addButton(withTitle: "取消")
+        alert.addButton(withTitle: L("好"))
+        alert.addButton(withTitle: L("取消"))
         present(alert) { response in
             guard response == .alertFirstButtonReturn else { return }
             let source = textView.string.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -618,8 +618,8 @@ struct ActionPickerRow: View {
     }
     private func promptForText() {
         let alert = NSAlert()
-        alert.messageText = "输入文字"
-        alert.informativeText = "按下绑定的按键时，这段文字会被直接打出来，或者先放进剪贴板再粘贴。"
+        alert.messageText = L("输入文字")
+        alert.informativeText = L("按下绑定的按键时，这段文字会被直接打出来，或者先放进剪贴板再粘贴。")
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
         field.stringValue = currentText
         let popup = NSPopUpButton(frame: NSRect(x: 0, y: 30, width: 260, height: 24), pullsDown: false)
@@ -631,8 +631,8 @@ struct ActionPickerRow: View {
         accessory.addSubview(field)
         accessory.addSubview(popup)
         alert.accessoryView = accessory
-        alert.addButton(withTitle: "好")
-        alert.addButton(withTitle: "取消")
+        alert.addButton(withTitle: L("好"))
+        alert.addButton(withTitle: L("取消"))
         present(alert) { response in
             guard response == .alertFirstButtonReturn else { return }
             let index = popup.indexOfSelectedItem
@@ -667,9 +667,9 @@ private func pickApplication(_ done: @escaping (PickedApplication?) -> Void) {
             guard response == .OK, let url = panel.url else { return done(nil) }
             guard let bundle = Bundle(url: url), let bundleID = bundle.bundleIdentifier else {
                 let alert = NSAlert()
-                alert.messageText = "选中的不是一个应用程序"
-                alert.informativeText = url.lastPathComponent + " 没有 bundle id，绑不了；请选一个 .app。"
-                alert.addButton(withTitle: "好")
+                alert.messageText = L("选中的不是一个应用程序")
+                alert.informativeText = url.lastPathComponent + L(" 没有 bundle id，绑不了；请选一个 .app。")
+                alert.addButton(withTitle: L("好"))
                 // The panel has been answered already: this one is not
                 // started from inside a menu item any more.
                 alert.runModal()
@@ -707,7 +707,7 @@ struct ActionDetailText: View {
         case let .launchApp(_, name):
             return name
         case let .script(source):
-            return source.split(separator: "\n").first.map(String.init) ?? "脚本"
+            return source.split(separator: "\n").first.map(String.init) ?? L("脚本")
         default:
             // A key combination is already the title of the action itself, so
             // repeating it here would only be noise.
@@ -735,7 +735,7 @@ private struct MappingCard: View {
                 Text(button.title)
                     .font(.system(size: 13, weight: .semibold))
                 if isCustomised {
-                    Text("已自定义")
+                    Text(L("已自定义"))
                         .font(.caption)
                         .foregroundStyle(Glass.blue)
                 }
@@ -747,14 +747,14 @@ private struct MappingCard: View {
             HStack(alignment: .top, spacing: Theme.Space.s24) {
                 VStack(alignment: .leading, spacing: Theme.Space.s8) {
                     columnHeader
-                    gestureRow("单击", mapping: tap)
-                    gestureRow("双击", mapping: doubleClick, hint: doubleClickHint)
+                    gestureRow(L("单击"), mapping: tap)
+                    gestureRow(L("双击"), mapping: doubleClick, hint: doubleClickHint)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 VStack(alignment: .leading, spacing: Theme.Space.s8) {
                     columnHeader
-                    gestureRow("长按", mapping: longPress)
-                    gestureRow("三击", mapping: tripleClick, hint: tripleClickHint)
+                    gestureRow(L("长按"), mapping: longPress)
+                    gestureRow(L("三击"), mapping: tripleClick, hint: tripleClickHint)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -775,12 +775,12 @@ private struct MappingCard: View {
     /// The labels above one column of gestures.
     private var columnHeader: some View {
         HStack(spacing: 6) {
-            Text("手势")
+            Text(L("手势"))
                 .frame(width: 36, alignment: .leading)
-            Text("动作")
+            Text(L("动作"))
                 .frame(width: Self.actionColumnWidth, alignment: .leading)
             Spacer(minLength: Theme.Space.s8)
-            Text("触发方式")
+            Text(L("触发方式"))
                 .frame(width: 108, alignment: .leading)
         }
         .font(.caption)
@@ -837,12 +837,12 @@ private struct MappingCard: View {
     /// never arrive.  The mapping page said nothing about that.
     private var doubleClickHint: String? {
         guard !doubleClick.wrappedValue.isEmpty else { return nil }
-        return "单击会延迟 " + seconds(singleClickDelay) + " 触发"
+        return L("单击会延迟 ") + seconds(singleClickDelay) + L(" 触发")
     }
     /// The same for the triple click row.
     private var tripleClickHint: String? {
         guard !tripleClick.wrappedValue.isEmpty else { return nil }
-        return "单击会延迟 " + seconds(singleClickDelay) + " 触发"
+        return L("单击会延迟 ") + seconds(singleClickDelay) + L(" 触发")
     }
     /// How long a single click waits when the button also answers to a
     /// double or a triple click.
@@ -857,7 +857,7 @@ private struct MappingCard: View {
     }
     /// A window of the gesture settings as the page writes it.
     private func seconds(_ value: TimeInterval) -> String {
-        String(format: "%.2f", value) + " 秒"
+        String(format: "%.2f", value) + L(" 秒")
     }
     /// The action of one gesture.
     private func actionBinding(_ gesture: Binding<GestureMapping>) -> Binding<RemoteAction> {
@@ -894,9 +894,9 @@ private struct DoubleClickIntervalCard: View {
                 .frame(width: 28, height: 28)
                 .background(Circle().fill(Glass.blue.opacity(0.16)))
             VStack(alignment: .leading, spacing: 2) {
-                Text("双击间隔")
+                Text(L("双击间隔"))
                     .font(.system(size: 13, weight: .semibold))
-                Text("第一次按下到第二次按下的最长时间，全局生效。")
+                Text(L("第一次按下到第二次按下的最长时间，全局生效。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -904,7 +904,7 @@ private struct DoubleClickIntervalCard: View {
             Slider(value: $gestureSettings.settings.doubleClickWindow, in: ButtonGestureSettings.range)
             .frame(minHeight: Theme.hitHeight)
                 .frame(width: 240)
-            Text(String(format: "%.2f 秒", gestureSettings.settings.clampedDoubleClickWindow))
+            Text(String(format: L("%.2f 秒"), gestureSettings.settings.clampedDoubleClickWindow))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .frame(width: 64, alignment: .trailing)
@@ -933,9 +933,9 @@ private struct TripleClickIntervalCard: View {
                 .frame(width: 28, height: 28)
                 .background(Circle().fill(Glass.blue.opacity(0.16)))
             VStack(alignment: .leading, spacing: 2) {
-                Text("三击间隔")
+                Text(L("三击间隔"))
                     .font(.system(size: 13, weight: .semibold))
-                Text("第二次按下到第三次按下的最长时间，全局生效。")
+                Text(L("第二次按下到第三次按下的最长时间，全局生效。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -943,7 +943,7 @@ private struct TripleClickIntervalCard: View {
             Slider(value: $gestureSettings.settings.tripleClickWindow, in: ButtonGestureSettings.range)
             .frame(minHeight: Theme.hitHeight)
                 .frame(width: 240)
-            Text(String(format: "%.2f 秒", gestureSettings.settings.clampedTripleClickWindow))
+            Text(String(format: L("%.2f 秒"), gestureSettings.settings.clampedTripleClickWindow))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .frame(width: 64, alignment: .trailing)
@@ -976,22 +976,22 @@ private struct TouchCornerCard: View {
                     .frame(width: 28, height: 28)
                     .background(Circle().fill(Glass.cyan.opacity(0.16)))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("A1962 触控板顶角按压")
+                    Text(L("A1962 触控板顶角按压"))
                         .font(.system(size: 13, weight: .semibold))
-                    Text("仅顶部左右角使用独立映射，其余区域保持确认与拖动。")
+                    Text(L("仅顶部左右角使用独立映射，其余区域保持确认与拖动。"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                ThemeInlineSwitch(title: "启用", isOn: $cornerSettings.settings.isEnabled)
+                ThemeInlineSwitch(title: L("启用"), isOn: $cornerSettings.settings.isEnabled)
             }
             HStack(alignment: .top, spacing: 18) {
                 cornerPreview
                 VStack(alignment: .leading, spacing: 6) {
-                    cornerRow("触控板左上角按压", mapping: $cornerSettings.settings.left)
-                    cornerRow("触控板右上角按压", mapping: $cornerSettings.settings.right)
+                    cornerRow(L("触控板左上角按压"), mapping: $cornerSettings.settings.left)
+                    cornerRow(L("触控板右上角按压"), mapping: $cornerSettings.settings.right)
                     HStack(spacing: 8) {
-                        Text("顶角区域宽度")
+                        Text(L("顶角区域宽度"))
                             .frame(width: 108, alignment: .leading)
                         Slider(value: $cornerSettings.settings.width, in: TouchCornerSettings.range)
                         .frame(minHeight: Theme.hitHeight)
@@ -1031,7 +1031,7 @@ private struct TouchCornerCard: View {
                     .frame(width: size * corner, height: size * corner)
             }
             .padding(4)
-            Text("确认")
+            Text(L("确认"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -1076,7 +1076,7 @@ private struct TouchCornerCard: View {
     /// of its own.
     private func cornerHint(_ mapping: Binding<GestureMapping>) -> String? {
         guard cornerSettings.settings.isEnabled, mapping.wrappedValue.isEmpty else { return nil }
-        return "这一角没有动作：它不接管确认键，手指放在这里按确认键仍是确认键自己的动作"
+        return L("这一角没有动作：它不接管确认键，手指放在这里按确认键仍是确认键自己的动作")
     }
 }
 /// The action of every button of the remote.
@@ -1112,20 +1112,20 @@ struct MappingTabView: View {
             VStack(alignment: .leading, spacing: Theme.Space.s16) {
             VStack(alignment: .leading, spacing: Theme.Space.s12) {
                 HStack {
-                    cardTitle("配置集")
+                    cardTitle(L("配置集"))
                     Spacer(minLength: Theme.Space.s8)
                     Button {
                         actions.openLearn()
                     } label: {
-                        Label("按键检测", systemImage: "keyboard")
+                        Label(L("按键检测"), systemImage: "keyboard")
                     }
                     .controlSize(.small)
                     .frame(minHeight: Theme.hitHeight)
-                    .help("按下遥控器按键，看它被识别成什么")
+                    .help(L("按下遥控器按键，看它被识别成什么"))
                 }
-                cardNote("选一个 app 后，下面改的是那个 app 的映射；没写的按键沿用默认。")
+                cardNote(L("选一个 app 后，下面改的是那个 app 的映射；没写的按键沿用默认。"))
                 HStack(spacing: 6) {
-                    profileTab(title: "全局默认", icon: "globe", isSelected: selection.isEmpty) {
+                    profileTab(title: L("全局默认"), icon: "globe", isSelected: selection.isEmpty) {
                         selection = ""
                     }
                     ForEach(profiles.profiles) { profile in
@@ -1142,9 +1142,9 @@ struct MappingTabView: View {
                             .frame(width: 24, height: 24)
                     }
                     .buttonStyle(.plain)
-                    .help("添加一个 app 的专属配置")
+                    .help(L("添加一个 app 的专属配置"))
                     if !selection.isEmpty {
-                        Button("删除这个 app") {
+                        Button(L("删除这个 app")) {
                             profiles.remove(bundleID: selection)
                             selection = ""
                         }
@@ -1160,14 +1160,14 @@ struct MappingTabView: View {
             TouchCornerCard(isVisible: isVisible)
             keyMapCard
             selectedKeyCard
-            Text("动作通过 CGEvent 注入，需要「辅助功能」权限。")
+            Text(L("动作通过 CGEvent 注入，需要「辅助功能」权限。"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text("点「录制」后按下组合键，就能绑定预设之外的任意快捷键；Esc 取消。")
+            Text(L("点「录制」后按下组合键，就能绑定预设之外的任意快捷键；Esc 取消。"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             if !reservedButtons.isEmpty {
-                Text("⚠️ 这些按键绑定了系统保留快捷键，注入后可能被系统先截走：\(reservedButtons.map(\.title).joined(separator: "、"))")
+                Text(L("⚠️ 这些按键绑定了系统保留快捷键，注入后可能被系统先截走：%@", reservedButtons.map(\.title).joined(separator: L("、"))))
                     .font(.caption)
                     .foregroundStyle(.orange)
             }
@@ -1177,17 +1177,17 @@ struct MappingTabView: View {
                     .foregroundStyle(.secondary)
             }
             VStack(alignment: .leading, spacing: Theme.Space.s12) {
-                cardTitle("映射文件")
+                cardTitle(L("映射文件"))
                 HStack {
-                    Button("重置所有设置") { confirmReset() }
+                    Button(L("重置所有设置")) { confirmReset() }
                         .foregroundStyle(Theme.dangerInk)
                         .frame(minHeight: Theme.hitHeight)
                     Spacer()
-                    Button("备份…") { actions.openBackups() }
+                    Button(L("备份…")) { actions.openBackups() }
                     .frame(minHeight: Theme.hitHeight)
-                    Button("加载配置") { importConfiguration() }
+                    Button(L("加载配置")) { importConfiguration() }
                     .frame(minHeight: Theme.hitHeight)
-                    Button("保存配置") { exportConfiguration() }
+                    Button(L("保存配置")) { exportConfiguration() }
                     .frame(minHeight: Theme.hitHeight)
                 }
             }
@@ -1198,11 +1198,11 @@ struct MappingTabView: View {
     private var keyMapCard: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("按键地图")
+                Text(L("按键地图"))
                     .font(Theme.ui(Theme.Size.s16, .semibold))
                     .foregroundStyle(Theme.fg)
                     .tracking(-0.2)
-                Text("A1962 一共七个可映射的键；点一个键看它的四个手势")
+                Text(L("A1962 一共七个可映射的键；点一个键看它的四个手势"))
                     .font(Theme.ui(Theme.Size.s12))
                     .foregroundStyle(Theme.muted)
             }
@@ -1228,7 +1228,7 @@ struct MappingTabView: View {
                             .font(Theme.ui(Theme.Size.s12, .semibold))
                             .foregroundStyle(Theme.fg)
                         if isCustomised(entry) {
-                            Text("已自定义")
+                            Text(L("已自定义"))
                                 .font(.system(size: 10, weight: .bold))
                                 .foregroundStyle(Theme.accentInk)
                                 .padding(.horizontal, 6)
@@ -1237,7 +1237,7 @@ struct MappingTabView: View {
                                 .background(Capsule().fill(Theme.accentSoft2))
                         }
                     }
-                    Text("单击：\(ShortcutFormatter.title(for: mapping(for: entry).tap.action))")
+                    Text(L("单击：%@", ShortcutFormatter.title(for: mapping(for: entry).tap.action)))
                         .font(Theme.ui(Theme.Size.s12))
                         .foregroundStyle(Theme.muted)
                         .lineLimit(1)
@@ -1293,12 +1293,12 @@ struct MappingTabView: View {
     /// every combination.
     private func confirmReset() {
         let alert = NSAlert()
-        alert.messageText = "重置所有设置"
+        alert.messageText = L("重置所有设置")
         alert.informativeText = selection.isEmpty
-            ? "默认配置集的全部按键映射都会恢复默认。"
-            : "这个 app 的专属映射会全部清除，之后沿用默认。"
-        alert.addButton(withTitle: "重置")
-        alert.addButton(withTitle: "取消")
+            ? L("默认配置集的全部按键映射都会恢复默认。")
+            : L("这个 app 的专属映射会全部清除，之后沿用默认。")
+        alert.addButton(withTitle: L("重置"))
+        alert.addButton(withTitle: L("取消"))
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         resetTarget()
     }
@@ -1307,10 +1307,10 @@ struct MappingTabView: View {
                                                      profiles: profiles.profiles)
         do {
             if let url = try ConfigurationFile.export(configuration) {
-                message = "已导出到 \(url.lastPathComponent)"
+                message = L("已导出到 %@", url.lastPathComponent)
             }
         } catch {
-            message = "导出失败：\(error.localizedDescription)"
+            message = L("导出失败：%@", error.localizedDescription)
         }
     }
     private func importConfiguration() {
@@ -1324,12 +1324,12 @@ struct MappingTabView: View {
             if profiles.profile(for: selection) == nil { selection = "" }
             pointer.settings = configuration.pointer.clamped
             if let backup {
-                message = "已导入；原配置备份为 \(backup.lastPathComponent)"
+                message = L("已导入；原配置备份为 %@", backup.lastPathComponent)
             } else {
-                message = "已导入（原配置备份失败）"
+                message = L("已导入（原配置备份失败）")
             }
         } catch {
-            message = "导入失败：\(error.localizedDescription)"
+            message = L("导入失败：%@", error.localizedDescription)
         }
     }
     private func tapBinding(for button: RemoteButton) -> Binding<GestureMapping> {
@@ -1454,14 +1454,14 @@ struct PointerTabView: View {
     var body: some View {
             VStack(alignment: .leading, spacing: Theme.Space.s16) {
             VStack(alignment: .leading, spacing: Theme.Space.s12) {
-                cardTitle("基础")
-                cardNote("手指直接碰上去就能移动光标，不用按压")
-                switchRow("光标移动", isOn: $store.settings.isEnabled,
-                          note: "关闭后指针不再移动，实体按键与语音仍可使用。")
-                switchRow("水平反向", isOn: $store.settings.invertHorizontal)
-                switchRow("垂直反向", isOn: $store.settings.invertVertical)
+                cardTitle(L("基础"))
+                cardNote(L("手指直接碰上去就能移动光标，不用按压"))
+                switchRow(L("光标移动"), isOn: $store.settings.isEnabled,
+                          note: L("关闭后指针不再移动，实体按键与语音仍可使用。"))
+                switchRow(L("水平反向"), isOn: $store.settings.invertHorizontal)
+                switchRow(L("垂直反向"), isOn: $store.settings.invertVertical)
                 HStack {
-                    Text("光标速度")
+                    Text(L("光标速度"))
                         .frame(width: 96, alignment: .leading)
                     Picker("", selection: $tiers.settings.tier) {
                         ForEach(PointerSpeedTier.allCases, id: \.self) { tier in
@@ -1472,12 +1472,12 @@ struct PointerTabView: View {
                     .labelsHidden()
                     .frame(minHeight: Theme.hitHeight)
                 }
-                Text("手指划过整个触摸面，指针走 520 / 720 / 930 / 1180 点。")
+                Text(L("手指划过整个触摸面，指针走 520 / 720 / 930 / 1180 点。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
-                    Text("移动响应")
+                    Text(L("移动响应"))
                         .frame(width: 96, alignment: .leading)
                     Picker("", selection: $original.settings.response) {
                         ForEach(AdaptiveFilterResponse.allCases, id: \.self) { response in
@@ -1488,21 +1488,21 @@ struct PointerTabView: View {
                     .labelsHidden()
                     .frame(minHeight: Theme.hitHeight)
                 }
-                Text("手指慢时滤波器放行多少位移。")
+                Text(L("手指慢时滤波器放行多少位移。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
-                    Text("指针平滑")
+                    Text(L("指针平滑"))
                         .frame(width: 96, alignment: .leading)
                     Slider(value: interpolationBinding, in: 1...8, step: 1)
                         .frame(minHeight: Theme.hitHeight)
-                    Text("\(interpolation.settings.clampedSteps) 份")
+                    Text(L("%lld 份", interpolation.settings.clampedSteps))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
                         .frame(width: 68, alignment: .trailing)
                 }
-                Text("一份就是直通：一次位移一次送到。份数越多指针越顺，但跟随手指会晚一点（4 份约 33 毫秒）。")
+                Text(L("一份就是直通：一次位移一次送到。份数越多指针越顺，但跟随手指会晚一点（4 份约 33 毫秒）。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1510,7 +1510,7 @@ struct PointerTabView: View {
             .themeCard()
             DisclosureGroup {
                 HStack {
-                    Text("慢速增益")
+                    Text(L("慢速增益"))
                         .frame(width: 132, alignment: .leading)
                     Slider(value: $original.settings.slowGain, in: PointerResponseCurve.slowGainRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1520,7 +1520,7 @@ struct PointerTabView: View {
                         .frame(width: 68, alignment: .trailing)
                 }
                 HStack {
-                    Text("快速增益")
+                    Text(L("快速增益"))
                         .frame(width: 132, alignment: .leading)
                     Slider(value: $original.settings.fastGain, in: PointerResponseCurve.fastGainRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1530,7 +1530,7 @@ struct PointerTabView: View {
                         .frame(width: 68, alignment: .trailing)
                 }
                 HStack {
-                    Text("控制点 1 · X")
+                    Text(L("控制点 1 · X"))
                         .frame(width: 132, alignment: .leading)
                     Slider(value: $original.settings.firstX, in: PointerResponseCurve.controlValueRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1540,7 +1540,7 @@ struct PointerTabView: View {
                         .frame(width: 68, alignment: .trailing)
                 }
                 HStack {
-                    Text("控制点 1 · Y")
+                    Text(L("控制点 1 · Y"))
                         .frame(width: 132, alignment: .leading)
                     Slider(value: $original.settings.firstY, in: PointerResponseCurve.controlValueRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1550,7 +1550,7 @@ struct PointerTabView: View {
                         .frame(width: 68, alignment: .trailing)
                 }
                 HStack {
-                    Text("控制点 2 · X")
+                    Text(L("控制点 2 · X"))
                         .frame(width: 132, alignment: .leading)
                     Slider(value: $original.settings.secondX, in: PointerResponseCurve.controlValueRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1560,7 +1560,7 @@ struct PointerTabView: View {
                         .frame(width: 68, alignment: .trailing)
                 }
                 HStack {
-                    Text("控制点 2 · Y")
+                    Text(L("控制点 2 · Y"))
                         .frame(width: 132, alignment: .leading)
                     Slider(value: $original.settings.secondY, in: PointerResponseCurve.controlValueRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1570,7 +1570,7 @@ struct PointerTabView: View {
                         .frame(width: 68, alignment: .trailing)
                 }
                 HStack {
-                    Button("恢复默认曲线") {
+                    Button(L("恢复默认曲线")) {
                         original.settings.slowGain = OriginalPointerSettings.defaults.slowGain
                         original.settings.fastGain = OriginalPointerSettings.defaults.fastGain
                         original.settings.firstX = OriginalPointerSettings.defaults.firstX
@@ -1580,7 +1580,7 @@ struct PointerTabView: View {
                     }
                     .controlSize(.small)
                     .frame(minHeight: Theme.hitHeight)
-                    Button("重置曲线形态") {
+                    Button(L("重置曲线形态")) {
                         original.settings.firstX = 1.0 / 3.0
                         original.settings.firstY = 2.0 / 3.0
                         original.settings.secondX = 2.0 / 3.0
@@ -1589,12 +1589,12 @@ struct PointerTabView: View {
                     .controlSize(.small)
                     .frame(minHeight: Theme.hitHeight)
                 }
-                Text("慢速增益 \(String(format: "%.2f", original.settings.slowGain))，快速增益 \(String(format: "%.2f", original.settings.fastGain))，包含两个自定义控制点")
+                Text(L("慢速增益 %@，快速增益 %@，包含两个自定义控制点", String(format: "%.2f", original.settings.slowGain), String(format: "%.2f", original.settings.fastGain)))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
-                    Text("防抖死区")
+                    Text(L("防抖死区"))
                         .frame(width: 132, alignment: .leading)
                     Slider(value: $original.settings.deadzone, in: OriginalPointerSettings.deadzoneRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1604,7 +1604,7 @@ struct PointerTabView: View {
                         .frame(width: 68, alignment: .trailing)
                 }
                 HStack {
-                    Text("灵敏度")
+                    Text(L("灵敏度"))
                         .frame(width: 132, alignment: .leading)
                     Slider(value: $original.settings.sensitivity, in: OriginalPointerSettings.sensitivityRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1614,33 +1614,33 @@ struct PointerTabView: View {
                         .frame(width: 68, alignment: .trailing)
                 }
                 HStack {
-                    Text("按压时冻结光标")
+                    Text(L("按压时冻结光标"))
                         .frame(width: 132, alignment: .leading)
                     Slider(value: $original.settings.postClickFreeze,
                            in: OriginalPointerSuppression.postClickFreezeRange)
                            .frame(minHeight: Theme.hitHeight)
-                    Text(String(format: "%.2f 秒", original.settings.postClickFreeze))
+                    Text(String(format: L("%.2f 秒"), original.settings.postClickFreeze))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
                         .frame(width: 68, alignment: .trailing)
                 }
-                Text("按压时冻结光标，降低点击偏移")
+                Text(L("按压时冻结光标，降低点击偏移"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } label: {
-                ThemeDisclosureLabel(title: "高级")
+                ThemeDisclosureLabel(title: L("高级"))
             }
-            Text("展开后可调整慢速、快速增益与曲线控制点")
+            Text(L("展开后可调整慢速、快速增益与曲线控制点"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: Theme.Space.s12) {
-                cardTitle("轻点")
-                switchRow("轻点触摸面触发动作", isOn: $tap.settings.isEnabled)
+                cardTitle(L("轻点"))
+                switchRow(L("轻点触摸面触发动作"), isOn: $tap.settings.isEnabled)
                 if tap.settings.isEnabled {
                     HStack {
-                        Text("触发压力")
+                        Text(L("触发压力"))
                             .frame(width: 96, alignment: .leading)
                         Slider(value: $tap.settings.minimumPressure, in: TouchTapSettings.pressureRange)
                         .frame(minHeight: Theme.hitHeight)
@@ -1649,27 +1649,27 @@ struct PointerTabView: View {
                             .foregroundStyle(.secondary)
                             .frame(width: 68, alignment: .trailing)
                     }
-                    Text("手指压得多重才算一次轻点：越靠右越要用力，轻轻一碰不会触发。0 = 只要碰到就算。每次轻点都会把压力写进日志（tap … pressure=），可以照着调。")
+                    Text(L("手指压得多重才算一次轻点：越靠右越要用力，轻轻一碰不会触发。0 = 只要碰到就算。每次轻点都会把压力写进日志（tap … pressure=），可以照着调。"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 HStack {
-                    Text("长按时间")
+                    Text(L("长按时间"))
                         .frame(width: 96, alignment: .leading)
                     Slider(value: $hold.settings.holdDuration, in: TouchHoldSettings.durationRange)
                         .frame(minHeight: Theme.hitHeight)
-                    Text(String(format: "%.1f 秒", hold.settings.clampedHoldDuration))
+                    Text(String(format: L("%.1f 秒"), hold.settings.clampedHoldDuration))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
                         .frame(width: 68, alignment: .trailing)
                 }
-                Text("轻点 = 不按压、几乎不动、很快抬起；长按 = 手指放住不动够久，手指必须几乎不动（漂移超过表面 3%）才会触发。默认 1.5 秒，越往右越不容易误触。")
+                Text(L("轻点 = 不按压、几乎不动、很快抬起；长按 = 手指放住不动够久，手指必须几乎不动（漂移超过表面 3%）才会触发。默认 1.5 秒，越往右越不容易误触。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                switchRow("按压触摸面 1.5 秒 = 锁定左键拖动（再按一次退出）", isOn: $pressHold.settings.isEnabled)
-                Text("手指把触摸面按下去并保持 1.5 秒，鼠标左键就按住不放；之后移动触摸面就是拖动，松开即松开左键。跟「放着不动」的长按互不干扰。")
+                switchRow(L("按压触摸面 1.5 秒 = 锁定左键拖动（再按一次退出）"), isOn: $pressHold.settings.isEnabled)
+                Text(L("手指把触摸面按下去并保持 1.5 秒，鼠标左键就按住不放；之后移动触摸面就是拖动，松开即松开左键。跟「放着不动」的长按互不干扰。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1707,11 +1707,11 @@ struct ScrollTabView: View {
     var body: some View {
             VStack(alignment: .leading, spacing: Theme.Space.s16) {
             VStack(alignment: .leading, spacing: Theme.Space.s12) {
-                cardTitle("边缘滚动")
-                cardNote("手指划到触摸面的边上就不再移动光标，改成滚动")
-                switchRow("启用边缘滚轮", isOn: $store.settings.edgeScrollEnabled)
+                cardTitle(L("边缘滚动"))
+                cardNote(L("手指划到触摸面的边上就不再移动光标，改成滚动"))
+                switchRow(L("启用边缘滚轮"), isOn: $store.settings.edgeScrollEnabled)
                 HStack {
-                    Text("滚动速度")
+                    Text(L("滚动速度"))
                         .frame(width: 96, alignment: .leading)
                     Slider(value: $store.settings.edgeScrollSpeed, in: PointerSettings.edgeScrollSpeedRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1720,12 +1720,12 @@ struct ScrollTabView: View {
                         .foregroundStyle(.secondary)
                         .frame(width: 68, alignment: .trailing)
                 }
-                Text("手指划同样的距离，页面滚多远：越靠右越快。")
+                Text(L("手指划同样的距离，页面滚多远：越靠右越快。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
-                    Text("侧边区域宽度")
+                    Text(L("侧边区域宽度"))
                         .frame(width: 96, alignment: .leading)
                     Slider(value: $store.settings.edgeScrollWidth, in: PointerSettings.edgeScrollWidthRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1734,12 +1734,12 @@ struct ScrollTabView: View {
                         .foregroundStyle(.secondary)
                         .frame(width: 68, alignment: .trailing)
                 }
-                Text("左右两条边多宽算滚动区：越靠右越宽（更容易划到，也更容易误触）。")
+                Text(L("左右两条边多宽算滚动区：越靠右越宽（更容易划到，也更容易误触）。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
-                    Text("上边区域宽度")
+                    Text(L("上边区域宽度"))
                         .frame(width: 96, alignment: .leading)
                     Slider(value: $edgeTopWidth.settings.topWidth, in: EdgeScrollTopWidthSettings.range)
                     .frame(minHeight: Theme.hitHeight)
@@ -1748,26 +1748,26 @@ struct ScrollTabView: View {
                         .foregroundStyle(.secondary)
                         .frame(width: 68, alignment: .trailing)
                 }
-                Text("顶部这一条多宽（整条宽）：横着划 = 横向滚动；它和两条侧带在两个上角重叠，竖着划归侧带。")
+                Text(L("顶部这一条多宽（整条宽）：横着划 = 横向滚动；它和两条侧带在两个上角重叠，竖着划归侧带。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 EdgeScrollBandsDiagram(topWidth: edgeTopWidth.settings.clampedTopWidth,
                                        sideWidth: store.settings.clampedEdgeScrollWidth)
                     .padding(.vertical, 4)
-                switchRow("动量（手指离开后继续滚动）", isOn: $momentum.settings.isEnabled)
-                switchRow("触控板手势阶段（began / changed / ended）", isOn: $scrollPhases.settings.isEnabled)
-                Text("滚动事件带上手势阶段：应用把它当成双指触控板滚动（可弹性回弹、可与动量衔接），而不是鼠标滚轮。关掉后是不带阶段的精确滚动。")
+                switchRow(L("动量（手指离开后继续滚动）"), isOn: $momentum.settings.isEnabled)
+                switchRow(L("触控板手势阶段（began / changed / ended）"), isOn: $scrollPhases.settings.isEnabled)
+                Text(L("滚动事件带上手势阶段：应用把它当成双指触控板滚动（可弹性回弹、可与动量衔接），而不是鼠标滚轮。关掉后是不带阶段的精确滚动。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .themeCard()
             VStack(alignment: .leading, spacing: Theme.Space.s12) {
-                cardTitle("顶部滑动")
-                switchRow("顶部整条模拟双指横向滑动", isOn: $topScroll.settings.isEnabled)
+                cardTitle(L("顶部滑动"))
+                switchRow(L("顶部整条模拟双指横向滑动"), isOn: $topScroll.settings.isEnabled)
                 HStack {
-                    Text("滑动速度")
+                    Text(L("滑动速度"))
                         .frame(width: 96, alignment: .leading)
                     Slider(value: $topScroll.settings.speed, in: TopScrollStripSettings.speedRange)
                     .frame(minHeight: Theme.hitHeight)
@@ -1776,12 +1776,12 @@ struct ScrollTabView: View {
                         .foregroundStyle(.secondary)
                         .frame(width: 68, alignment: .trailing)
                 }
-                Text("手指在顶部那一条里横向划，页面横向滚多远：越靠右越快。竖着划不算——那归侧带或指针。")
+                Text(L("手指在顶部那一条里横向划，页面横向滚多远：越靠右越快。竖着划不算——那归侧带或指针。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                switchRow("用快捷键代替滑动（⌘+← / ⌘+→）", isOn: $topScroll.settings.useShortcut)
-                Text("快速一甩（横向 ≥ 表面的 18%、纵向 ≤ 14%、横向 > 纵向 1.5 倍）时：向右 = 后退（⌘+←），向左 = 前进（⌘+→）。快捷键是公开 API，浏览器 / 访达 / 预览都认；关掉后发的是真正的双指滑动（私有 HIDEvent）。滚动事件带手势阶段也只是滚动，浏览器不会把它当成后退 / 前进。")
+                switchRow(L("用快捷键代替滑动（⌘+← / ⌘+→）"), isOn: $topScroll.settings.useShortcut)
+                Text(L("快速一甩（横向 ≥ 表面的 18%、纵向 ≤ 14%、横向 > 纵向 1.5 倍）时：向右 = 后退（⌘+←），向左 = 前进（⌘+→）。快捷键是公开 API，浏览器 / 访达 / 预览都认；关掉后发的是真正的双指滑动（私有 HIDEvent）。滚动事件带手势阶段也只是滚动，浏览器不会把它当成后退 / 前进。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1792,7 +1792,7 @@ struct ScrollTabView: View {
             } label: {
                 HStack(spacing: 4) {
                     Image(systemName: advancedOpen ? "chevron.down" : "chevron.right")
-                    Text("高级")
+                    Text(L("高级"))
                 }
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, Theme.Space.s16)
@@ -1803,11 +1803,11 @@ struct ScrollTabView: View {
             .buttonStyle(.plain)
             if advancedOpen {
                 VStack(alignment: .leading, spacing: 8) {
-                    switchRow("反转滚轮方向", isOn: $store.settings.edgeScrollInvert)
+                    switchRow(L("反转滚轮方向"), isOn: $store.settings.edgeScrollInvert)
                     Divider()
-                    sectionTitle("说明")
-                    Text("区域：顶部那一条横着划 = 横向滚动；左右两条侧带竖着划 = 纵向滚动；两个上角两块都占，横着划归顶部、竖着划归侧带；方向不匹配任何一块就移动光标。")
-                    Text("动量：手指离开滚动带（或抬起）后按同一模型继续滚动——速度是最近位移的平滑值（0.32 / 0.68，钳到 ±2400 points/s），每 1/60 秒衰减到 0.9，低于 18 points/s 停止，跑在按屏幕刷新率的定时器上；默认关闭。")
+                    sectionTitle(L("说明"))
+                    Text(L("区域：顶部那一条横着划 = 横向滚动；左右两条侧带竖着划 = 纵向滚动；两个上角两块都占，横着划归顶部、竖着划归侧带；方向不匹配任何一块就移动光标。"))
+                    Text(L("动量：手指离开滚动带（或抬起）后按同一模型继续滚动——速度是最近位移的平滑值（0.32 / 0.68，钳到 ±2400 points/s），每 1/60 秒衰减到 0.9，低于 18 points/s 停止，跑在按屏幕刷新率的定时器上；默认关闭。"))
                 }
             }
             Spacer()
@@ -1935,7 +1935,7 @@ struct PermissionsTabView: View {
             // what happened - otherwise the row claims to be connecting for
             // ever.
             guard !reconnect.connected else { return }
-            daemonMessage = "连不上守护进程，看日志。"
+            daemonMessage = L("连不上守护进程，看日志。")
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             refreshToken += 1
@@ -1956,28 +1956,28 @@ struct PermissionsTabView: View {
     // MARK: - 授权
     private var authorizationCard: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s12) {
-            cardTitle("授权")
-            permissionRow("输入监控",
+            cardTitle(L("授权"))
+            permissionRow(L("输入监控"),
                           granted: permissions.inputMonitoring,
-                          help: "系统设置 → 隐私与安全性 → 输入监控") {
+                          help: L("系统设置 → 隐私与安全性 → 输入监控")) {
                 Permissions.requestInputMonitoring()
                 permissionStates.refresh()
                 Permissions.openInputMonitoringPane()
                 AuthorizationDragPanelController.shared.show(for: .inputMonitoring)
             }
             Divider().overlay(Theme.border)
-            permissionRow("辅助功能",
+            permissionRow(L("辅助功能"),
                           granted: permissions.accessibility,
-                          help: "系统设置 → 隐私与安全性 → 辅助功能") {
+                          help: L("系统设置 → 隐私与安全性 → 辅助功能")) {
                 Permissions.requestAccessibility()
                 permissionStates.refresh()
                 Permissions.openAccessibilityPane()
                 AuthorizationDragPanelController.shared.show(for: .accessibility)
             }
             HStack(spacing: Theme.Space.s8) {
-                Button("使用指南…") { actions.openGuide() }
+                Button(L("使用指南…")) { actions.openGuide() }
                     .buttonStyle(ThemeSecondaryButtonStyle())
-                Button("版本说明…") { actions.openReleaseNotes() }
+                Button(L("版本说明…")) { actions.openReleaseNotes() }
                     .buttonStyle(ThemeSecondaryButtonStyle())
                 Spacer(minLength: 0)
             }
@@ -1993,9 +1993,9 @@ struct PermissionsTabView: View {
                 .font(Theme.ui(Theme.Size.s14, .medium))
                 .foregroundStyle(Theme.fg)
             Spacer(minLength: Theme.Space.s8)
-            ThemeChip(tone: granted ? .ok : .warn, text: granted ? "已授权" : "未授权")
+            ThemeChip(tone: granted ? .ok : .warn, text: granted ? L("已授权") : L("未授权"))
             if !granted {
-                Button("打开设置", action: request)
+                Button(L("打开设置"), action: request)
                     .buttonStyle(ThemeSecondaryButtonStyle())
                     .help(help)
             }
@@ -2005,9 +2005,9 @@ struct PermissionsTabView: View {
     // MARK: - 安装
     private var installCard: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s12) {
-            cardTitle("安装")
-            installRow(title: "抓包守护进程",
-                       installTitle: "安装抓包守护进程…",
+            cardTitle(L("安装"))
+            installRow(title: L("抓包守护进程"),
+                       installTitle: L("安装抓包守护进程…"),
                        tone: status.captureTone,
                        state: status.captureState,
                        note: captureDaemonNote,
@@ -2016,15 +2016,15 @@ struct PermissionsTabView: View {
                        message: daemonMessage,
                        install: { installDaemon() },
                        recheck: { recheckDaemon() })
-            ThemeSwitchRow(title: "只在需要时抓包",
-                           note: "平时不启动抓包工具，蓝牙不被拖慢；按住 Siri 说话或打开 HCI 面板时才启动，说完自动停。MultitouchSupport 不可用时始终抓包（那时抓包是触摸面唯一的通路）。",
+            ThemeSwitchRow(title: L("只在需要时抓包"),
+                           note: L("平时不启动抓包工具，蓝牙不被拖慢；按住 Siri 说话或打开 HCI 面板时才启动，说完自动停。MultitouchSupport 不可用时始终抓包（那时抓包是触摸面唯一的通路）。"),
                            isOn: $captureSettings.settings.isOnDemand)
             Divider().overlay(Theme.border)
-            installRow(title: "虚拟麦克风",
-                       installTitle: "安装虚拟麦克风…",
+            installRow(title: L("虚拟麦克风"),
+                       installTitle: L("安装虚拟麦克风…"),
                        tone: microphoneInstalled ? .ok : .warn,
-                       state: microphoneInstalled ? "已安装" : "未安装",
-                       note: "装好后，按住 Siri 时遥控器的声音进「mac-sir」这支输入设备；要用它的应用自己在输入设备里选它。安装时 macOS 会要求管理员密码，装完会自动重启 coreaudiod（声音会中断一下）。",
+                       state: microphoneInstalled ? L("已安装") : L("未安装"),
+                       note: L("装好后，按住 Siri 时遥控器的声音进「mac-sir」这支输入设备；要用它的应用自己在输入设备里选它。安装时 macOS 会要求管理员密码，装完会自动重启 coreaudiod（声音会中断一下）。"),
                        installing: installingMicrophone,
                        canInstall: !microphoneInstalled,
                        message: microphoneMessage,
@@ -2037,20 +2037,20 @@ struct PermissionsTabView: View {
     /// is on disk, and what to do when the one that answers is too old for
     /// the on-demand capture.
     private var captureDaemonNote: String {
-        let what = "装上之后 Siri 语音走特权抓包通道，HCI 面板会显示遥控器的蓝牙报文；触摸面平时走 MultitouchSupport，抓包只在它不可用时兜底。安装时 macOS 会要求管理员密码。"
+        let what = L("装上之后 Siri 语音走特权抓包通道，HCI 面板会显示遥控器的蓝牙报文；触摸面平时走 MultitouchSupport，抓包只在它不可用时兜底。安装时 macOS 会要求管理员密码。")
         switch daemonInstall {
         case .notInstalled:
             return what
         case .current:
             // The file is this build's; only a process that was not
             // restarted after an install can still be an old one.
-            guard status.captureDaemonIsOld else { return what + "已安装，与本版一致。" }
-            return what + "已安装，与本版一致；但正在运行的是旧版进程，重新安装一次后按需抓包才生效。"
+            guard status.captureDaemonIsOld else { return what + L("已安装，与本版一致。") }
+            return what + L("已安装，与本版一致；但正在运行的是旧版进程，重新安装一次后按需抓包才生效。")
         case .different:
-            return what + "已安装的与本版不一致，重新安装一次才会更新。"
+            return what + L("已安装的与本版不一致，重新安装一次才会更新。")
         case .unknown:
             guard status.captureDaemonIsOld else { return what }
-            return what + "当前装的是旧版守护进程，重新安装一次后按需抓包才生效。"
+            return what + L("当前装的是旧版守护进程，重新安装一次后按需抓包才生效。")
         }
     }
     /// One install: what it is, how it stands, the two buttons, and what the
@@ -2072,10 +2072,10 @@ struct PermissionsTabView: View {
                     .foregroundStyle(Theme.fg)
                 ThemeChip(tone: tone, text: state)
                 Spacer(minLength: Theme.Space.s8)
-                Button(installing ? "安装中…" : installTitle, action: install)
+                Button(installing ? L("安装中…") : installTitle, action: install)
                     .buttonStyle(ThemePrimaryButtonStyle())
                     .disabled(installing || !canInstall)
-                Button("重新检查", action: recheck)
+                Button(L("重新检查"), action: recheck)
                     .buttonStyle(ThemeSecondaryButtonStyle())
                     .disabled(installing)
             }
@@ -2100,11 +2100,11 @@ struct PermissionsTabView: View {
         // same one: two privileged installs at once would fight over the
         // password dialog and over the system folders.
         if PrivilegedInstall.isRunning {
-            daemonMessage = "另一个安装正在进行，请等它结束。"
+            daemonMessage = L("另一个安装正在进行，请等它结束。")
             return
         }
         guard let files = HCIDaemonInstaller.files() else {
-            daemonMessage = "找不到安装脚本（应该在 app 的 Resources 里）"
+            daemonMessage = L("找不到安装脚本（应该在 app 的 Resources 里）")
             return
         }
         installingDaemon = true
@@ -2121,9 +2121,9 @@ struct PermissionsTabView: View {
         // it is what tells the truth, and reconnectCapture() does nothing at
         // all when the source is already there.
         if status.captureDaemonConnected {
-            daemonMessage = "守护进程已在运行。"
+            daemonMessage = L("守护进程已在运行。")
         } else {
-            daemonMessage = "已请求重新连接守护进程，结果看左边的状态片。"
+            daemonMessage = L("已请求重新连接守护进程，结果看左边的状态片。")
         }
         actions.reconnectCapture()
     }
@@ -2135,10 +2135,10 @@ struct PermissionsTabView: View {
         // A failed install has nothing to connect to: ten attempts would
         // only leave the row claiming it is reconnecting.
         if let failure {
-            daemonMessage = "安装失败：" + failure
+            daemonMessage = L("安装失败：") + failure
             return
         }
-        daemonMessage = "已安装，正在连接守护进程…"
+        daemonMessage = L("已安装，正在连接守护进程…")
         actions.reconnectCapture()
     }
     private func installMicrophone() {
@@ -2149,11 +2149,11 @@ struct PermissionsTabView: View {
         // same one: two privileged installs at once would fight over the
         // password dialog and over the system folders.
         if PrivilegedInstall.isRunning {
-            microphoneMessage = "另一个安装正在进行，请等它结束。"
+            microphoneMessage = L("另一个安装正在进行，请等它结束。")
             return
         }
         guard let source = VirtualMicrophoneInstaller.driverBundle() else {
-            microphoneMessage = "找不到驱动文件 A1962Audio.driver（应该在 app 的 Resources 里）"
+            microphoneMessage = L("找不到驱动文件 A1962Audio.driver（应该在 app 的 Resources 里）")
             return
         }
         installingMicrophone = true
@@ -2166,7 +2166,7 @@ struct PermissionsTabView: View {
     private func recheckMicrophone() {
         // The row has to say something: the check itself changes
         // nothing on the screen.
-        microphoneMessage = "已重新检查虚拟麦克风。"
+        microphoneMessage = L("已重新检查虚拟麦克风。")
         refreshMicrophone(invalidate: true)
         actions.rebuildVirtualMicrophone()
     }
@@ -2179,11 +2179,11 @@ struct PermissionsTabView: View {
             actions.rebuildVirtualMicrophone()
             installingMicrophone = false
             if let failure {
-                microphoneMessage = "安装失败：" + failure
+                microphoneMessage = L("安装失败：") + failure
             } else if microphoneInstalled {
-                microphoneMessage = "已安装"
+                microphoneMessage = L("已安装")
             } else {
-                microphoneMessage = "已复制并重启了 coreaudiod，但系统还没列出这支设备；等几秒再点「重新检查」"
+                microphoneMessage = L("已复制并重启了 coreaudiod，但系统还没列出这支设备；等几秒再点「重新检查」")
             }
         }
     }
@@ -2210,38 +2210,38 @@ struct PermissionsTabView: View {
     // MARK: - 启动与电源
     private var startupAndPowerCard: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s12) {
-            cardTitle("启动与电源")
-            groupTitle("启动")
-            switchRow("开机自动启动", isOn: launchAtLoginBinding, status: launchAtLogin.statusText)
+            cardTitle(L("启动与电源"))
+            groupTitle(L("启动"))
+            switchRow(L("开机自动启动"), isOn: launchAtLoginBinding, status: launchAtLogin.statusText)
             if let message = launchAtLogin.message {
-                Text("设置失败：\(message)")
+                Text(L("设置失败：%@", message))
                     .font(Theme.ui(Theme.Size.s12))
                     .foregroundStyle(Theme.warningInk)
             }
             Divider().overlay(Theme.border)
-            groupTitle("程序坞与主窗口")
-            switchRow("在程序坞（Dock）里显示图标", isOn: $presence.settings.showsInDock)
-            cardNote("打开后 app 有主窗口、图标在程序坞里，点图标回到主窗口；关掉后只留菜单栏图标。切换立刻生效。遥控器在使用时，本 app 的窗口一律让路（鼠标穿透、让出最前），所以主窗口不会挡住遥控器。")
+            groupTitle(L("程序坞与主窗口"))
+            switchRow(L("在程序坞（Dock）里显示图标"), isOn: $presence.settings.showsInDock)
+            cardNote(L("打开后 app 有主窗口、图标在程序坞里，点图标回到主窗口；关掉后只留菜单栏图标。切换立刻生效。遥控器在使用时，本 app 的窗口一律让路（鼠标穿透、让出最前），所以主窗口不会挡住遥控器。"))
             Divider().overlay(Theme.border)
-            groupTitle("电源")
-            switchRow("防止遥控器休眠", isOn: $remoteKeepAwake.isEnabled, status: remoteKeepAwake.statusText)
+            groupTitle(L("电源"))
+            switchRow(L("防止遥控器休眠"), isOn: $remoteKeepAwake.isEnabled, status: remoteKeepAwake.statusText)
         }
         .themeCard()
     }
     // MARK: - 说明
     private var notesCard: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s8) {
-            cardTitle("说明")
-            cardBody("读按键与触摸面需要「输入监控」；注入键鼠事件需要「辅助功能」。")
-            cardNote("两项都要在「系统设置 → 隐私与安全性」里给 mac-sir 打勾。")
-            cardNote("上面的按钮会直接跳到对应的设置项：")
-            cardNote("输入监控：系统设置 → 隐私与安全性 → 输入监控")
-            cardNote("辅助功能：系统设置 → 隐私与安全性 → 辅助功能")
-            cardNote("授权后 macOS 要求退出并重新打开本 app，输入监控才会生效。")
-            cardBody("安装：抓包守护进程与虚拟麦克风各装一次，装的时候 macOS 会要求管理员密码。")
-            cardNote("抓包守护进程：装上之后 Siri 语音走特权抓包通道，HCI 面板（诊断页）显示遥控器的蓝牙报文；触摸面平时走 MultitouchSupport，抓包只在它不可用时兜底，按键走 HID 源。")
-            cardNote("虚拟麦克风：装上之后按住 Siri 时遥控器的声音进「mac-sir」这支输入设备；要用它的应用自己在输入设备里选它。")
-            cardNote("防止遥控器休眠：开关打开时每 30 秒往遥控器写一次输入使能报告，把蓝牙链路吊住；只对二代 A1962（0x026D）有效，屏幕休眠时停写，app 退出时也停写。它会让遥控器更耗电，所以默认关闭。间隔从 60 秒改成 30 秒：60 秒那一档实测会断链（遥控器在两次写入之间撑不到一分钟）。")
+            cardTitle(L("说明"))
+            cardBody(L("读按键与触摸面需要「输入监控」；注入键鼠事件需要「辅助功能」。"))
+            cardNote(L("两项都要在「系统设置 → 隐私与安全性」里给 mac-sir 打勾。"))
+            cardNote(L("上面的按钮会直接跳到对应的设置项："))
+            cardNote(L("输入监控：系统设置 → 隐私与安全性 → 输入监控"))
+            cardNote(L("辅助功能：系统设置 → 隐私与安全性 → 辅助功能"))
+            cardNote(L("授权后 macOS 要求退出并重新打开本 app，输入监控才会生效。"))
+            cardBody(L("安装：抓包守护进程与虚拟麦克风各装一次，装的时候 macOS 会要求管理员密码。"))
+            cardNote(L("抓包守护进程：装上之后 Siri 语音走特权抓包通道，HCI 面板（诊断页）显示遥控器的蓝牙报文；触摸面平时走 MultitouchSupport，抓包只在它不可用时兜底，按键走 HID 源。"))
+            cardNote(L("虚拟麦克风：装上之后按住 Siri 时遥控器的声音进「mac-sir」这支输入设备；要用它的应用自己在输入设备里选它。"))
+            cardNote(L("防止遥控器休眠：开关打开时每 30 秒往遥控器写一次输入使能报告，把蓝牙链路吊住；只对二代 A1962（0x026D）有效，屏幕休眠时停写，app 退出时也停写。它会让遥控器更耗电，所以默认关闭。间隔从 60 秒改成 30 秒：60 秒那一档实测会断链（遥控器在两次写入之间撑不到一分钟）。"))
         }
         .themeCard()
     }
@@ -2264,55 +2264,55 @@ struct DiagnosticsTabView: View {
     // MARK: - 设备
     private var deviceCard: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s12) {
-            cardTitle("设备")
-            row("遥控器", store.isConnected ? "已连接" : "未连接")
-            row("触摸来源", store.touchRoute.title)
-            row("按键事件", "\(store.buttonCount)")
-            row("触摸帧", "\(store.touchCount)")
+            cardTitle(L("设备"))
+            row(L("遥控器"), store.isConnected ? L("已连接") : L("未连接"))
+            row(L("触摸来源"), store.touchRoute.title)
+            row(L("按键事件"), "\(store.buttonCount)")
+            row(L("触摸帧"), "\(store.touchCount)")
             Divider().overlay(Theme.border)
-            groupTitle("遥控器电量")
-            switchRow("读取遥控器电量（需要蓝牙权限）", isOn: $battery.settings.isEnabled)
-            row("当前读数", store.battery?.summary ?? "—")
-            cardNote("电量走 BLE 电池服务（0x180F / 0x2A19），与标准电池服务一致；充电状态字节按该服务的映射解码。遥控器要连着并且在附近才读得到；默认关闭，开启后系统会询问蓝牙权限。")
+            groupTitle(L("遥控器电量"))
+            switchRow(L("读取遥控器电量（需要蓝牙权限）"), isOn: $battery.settings.isEnabled)
+            row(L("当前读数"), store.battery?.summary ?? "—")
+            cardNote(L("电量走 BLE 电池服务（0x180F / 0x2A19），与标准电池服务一致；充电状态字节按该服务的映射解码。遥控器要连着并且在附近才读得到；默认关闭，开启后系统会询问蓝牙权限。"))
             Divider().overlay(Theme.border)
-            groupTitle("遥控器选择")
-            Picker("使用的遥控器", selection: $devicePreference.settings.preferredDeviceID) {
-                Text("自动（所有已连接的遥控器）").tag(String?.none)
+            groupTitle(L("遥控器选择"))
+            Picker(L("使用的遥控器"), selection: $devicePreference.settings.preferredDeviceID) {
+                Text(L("自动（所有已连接的遥控器）")).tag(String?.none)
                 if let preferred = devicePreference.settings.preferredDeviceID,
                    !store.availableDevices.contains(where: { $0.identityForms.contains(preferred) }) {
-                    Text("首选（未连接）：\(preferred)").tag(String?.some(preferred))
+                    Text(L("首选（未连接）：%@", preferred)).tag(String?.some(preferred))
                 }
                 ForEach(store.availableDevices) { device in
                     Text(device.title).tag(String?.some(device.id))
                 }
             }
             .frame(minHeight: Theme.hitHeight)
-            row("当前", RemoteDeviceSelection.summary(devices: store.availableDevices,
+            row(L("当前"), RemoteDeviceSelection.summary(devices: store.availableDevices,
                                                     preference: devicePreference.settings))
-            cardNote("选了某一台之后只有它驱动这台 Mac：按键、触摸面和抓包通道都只认这一台；它没连上时其它遥控器也不会生效。默认自动。")
+            cardNote(L("选了某一台之后只有它驱动这台 Mac：按键、触摸面和抓包通道都只认这一台；它没连上时其它遥控器也不会生效。默认自动。"))
             Divider().overlay(Theme.border)
-            groupTitle("连接状态浮窗")
-            switchRow("遥控器连接时弹出浮窗", isOn: $island.settings.isEnabled)
-            cardNote("遥控器连上时弹出一个材质胶囊（型号 + 电量），5.2 秒后自动收起；几何是自定的，没有玻璃观感、弹簧动画与图标。默认关闭。")
+            groupTitle(L("连接状态浮窗"))
+            switchRow(L("遥控器连接时弹出浮窗"), isOn: $island.settings.isEnabled)
+            cardNote(L("遥控器连上时弹出一个材质胶囊（型号 + 电量），5.2 秒后自动收起；几何是自定的，没有玻璃观感、弹簧动画与图标。默认关闭。"))
         }
         .themeCard()
     }
     // MARK: - 抓包
     private var captureCard: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s12) {
-            cardTitle("抓包")
-            row("当前来源", store.touchRoute.title)
+            cardTitle(L("抓包"))
+            row(L("当前来源"), store.touchRoute.title)
             if store.touchRoute == .none {
-                cardNote("触摸面暂未收到报告。厂商输入报告需要特权抓包通道：在「设置 → 权限」里安装一次即可。命令行兜底：")
+                cardNote(L("触摸面暂未收到报告。厂商输入报告需要特权抓包通道：在「设置 → 权限」里安装一次即可。命令行兜底："))
                 Text("sudo scripts/install-hci-daemon.sh")
                     .font(Theme.mono())
                     .foregroundStyle(Theme.fg2)
                     .textSelection(.enabled)
             }
             HStack(spacing: Theme.Space.s8) {
-                Button("HCI 面板…") { actions.openHCIPanel() }
+                Button(L("HCI 面板…")) { actions.openHCIPanel() }
                     .buttonStyle(ThemeSecondaryButtonStyle())
-                Button("按键检测向导…") { actions.openLearn() }
+                Button(L("按键检测向导…")) { actions.openLearn() }
                     .buttonStyle(ThemeSecondaryButtonStyle())
                 Spacer(minLength: 0)
             }
@@ -2322,7 +2322,7 @@ struct DiagnosticsTabView: View {
     // MARK: - 最近事件
     private var eventsCard: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s12) {
-            cardTitle("最近事件")
+            cardTitle(L("最近事件"))
             // The log scrolls inside its own frame: the page must not grow
             // with every event, or pressing a button pushes the rest of the
             // page down.  The newest line is the first one, so the top of the
@@ -2330,7 +2330,7 @@ struct DiagnosticsTabView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 1) {
                     if store.recentEvents.isEmpty {
-                        Text("还没有事件。按一下遥控器试试。")
+                        Text(L("还没有事件。按一下遥控器试试。"))
                             .font(Theme.mono())
                             .foregroundStyle(Theme.muted)
                     }

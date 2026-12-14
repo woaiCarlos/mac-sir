@@ -59,9 +59,9 @@ public enum MappingConfigurationCodec {
         public var errorDescription: String? {
             switch self {
             case .unreadable:
-                return "这个文件不是本 app 的映射配置。"
+                return L("这个文件不是本 app 的映射配置。")
             case let .newerVersion(version):
-                return "配置文件的格式版本（\(version)）比本 app 支持的（\(MappingConfiguration.currentVersion)）新。"
+                return L("配置文件的格式版本（%lld）比本 app 支持的（%lld）新。", version, MappingConfiguration.currentVersion)
             }
         }
     }

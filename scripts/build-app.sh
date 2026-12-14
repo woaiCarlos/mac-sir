@@ -46,6 +46,19 @@ if [ -x "$BUILD_DIR/mac-sir-hci-daemon" ]; then
     echo "==> bundled the capture daemon installer"
 fi
 
+# The interface translation tables travel inside the app.  SwiftPM builds them
+# into a resource bundle next to the executable; the app looks for that bundle
+# in its own Resources first, so a release without it would fall back to the
+# Chinese text on every system.
+RESOURCE_BUNDLE="$BUILD_DIR/mac-sir_RemoteCore.bundle"
+if [ -d "$RESOURCE_BUNDLE" ]; then
+    cp -R "$RESOURCE_BUNDLE" "$BUNDLE/Contents/Resources/"
+    echo "==> bundled the interface translations"
+else
+    echo "!! the localization bundle $RESOURCE_BUNDLE is missing" >&2
+    exit 1
+fi
+
 # The logo travels inside the app: the settings window shows it next to the
 # title, and the bundle icon is built from the same picture.
 if [ -f "$ROOT/Resources/mac-sir-logo.png" ]; then
@@ -85,6 +98,16 @@ cat > "$BUNDLE/Contents/Info.plist" <<'PLIST'
 </dict>
 </plist>
 PLIST
+
+# The permission prompts the system shows are localized the way AppKit expects:
+# one InfoPlist.strings per language next to the app's resources.  The Chinese
+# text stays in Info.plist itself, which is what a Chinese system falls back to.
+mkdir -p "$BUNDLE/Contents/Resources/en.lproj"
+cat > "$BUNDLE/Contents/Resources/en.lproj/InfoPlist.strings" <<'STRINGS'
+NSMicrophoneUsageDescription = "Records with this Mac's microphone while Siri is held.";
+NSSpeechRecognitionUsageDescription = "Turns what you say while holding Siri into text and sends it to the active app.";
+NSBluetoothAlwaysUsageDescription = "Reads the remote's battery level over the BLE battery service.";
+STRINGS
 
 # A stable signing identity keeps the Input Monitoring / Accessibility
 # grants valid across rebuilds.  TCC identifies an ad-hoc signed app by its

@@ -14,9 +14,9 @@ public enum SpeechRecognitionError: Error, Equatable, CustomStringConvertible {
 
     public var description: String {
         switch self {
-        case .notAuthorized: return "没有语音识别授权"
-        case .unavailable: return "这个语言暂时无法识别"
-        case .failed(let message): return "识别失败：\(message)"
+        case .notAuthorized: return L("没有语音识别授权")
+        case .unavailable: return L("这个语言暂时无法识别")
+        case .failed(let message): return L("识别失败：%@", message)
         }
     }
 }

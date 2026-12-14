@@ -61,9 +61,9 @@ public enum MouseButton: String, Sendable, Equatable, Codable, Hashable, CaseIte
 
     public var title: String {
         switch self {
-        case .left: return "鼠标左键"
-        case .right: return "鼠标右键"
-        case .middle: return "鼠标中键"
+        case .left: return L("鼠标左键")
+        case .right: return L("鼠标右键")
+        case .middle: return L("鼠标中键")
         }
     }
 }
@@ -77,8 +77,8 @@ public enum TextActionMode: String, Sendable, Equatable, CaseIterable {
 
     public var title: String {
         switch self {
-        case .type: return "直接打出"
-        case .paste: return "放进剪贴板后粘贴（⌘V）"
+        case .type: return L("直接打出")
+        case .paste: return L("放进剪贴板后粘贴（⌘V）")
         }
     }
 }
@@ -159,12 +159,12 @@ public enum MediaKey: Sendable, Equatable, Codable, Hashable {
     /// The name the settings window shows.
     public var title: String {
         switch self {
-        case .volumeUp: return "音量 +"
-        case .volumeDown: return "音量 −"
-        case .mute: return "静音"
-        case .playPause: return "播放 / 暂停"
-        case .next: return "下一首"
-        case .previous: return "上一首"
+        case .volumeUp: return L("音量 +")
+        case .volumeDown: return L("音量 −")
+        case .mute: return L("静音")
+        case .playPause: return L("播放 / 暂停")
+        case .next: return L("下一首")
+        case .previous: return L("上一首")
         }
     }
 
@@ -292,43 +292,43 @@ public enum ActionCatalog {
     private static let cache = OptionsCache()
 
     public static let presets: [Preset] = [
-        Preset(title: "禁用", action: .none),
-        Preset(title: "↑ 上", action: .key(code: 126, modifier: nil)),
-        Preset(title: "↓ 下", action: .key(code: 125, modifier: nil)),
-        Preset(title: "← 左", action: .key(code: 123, modifier: nil)),
-        Preset(title: "→ 右", action: .key(code: 124, modifier: nil)),
-        Preset(title: "回车", action: .key(code: 36, modifier: nil)),
+        Preset(title: L("禁用"), action: .none),
+        Preset(title: L("↑ 上"), action: .key(code: 126, modifier: nil)),
+        Preset(title: L("↓ 下"), action: .key(code: 125, modifier: nil)),
+        Preset(title: L("← 左"), action: .key(code: 123, modifier: nil)),
+        Preset(title: L("→ 右"), action: .key(code: 124, modifier: nil)),
+        Preset(title: L("回车"), action: .key(code: 36, modifier: nil)),
         Preset(title: "Esc", action: .key(code: 53, modifier: nil)),
-        Preset(title: "空格", action: .key(code: 49, modifier: nil)),
+        Preset(title: L("空格"), action: .key(code: 49, modifier: nil)),
         Preset(title: "Tab", action: .key(code: 48, modifier: nil)),
-        Preset(title: "退格", action: .key(code: 51, modifier: nil)),
+        Preset(title: L("退格"), action: .key(code: 51, modifier: nil)),
         // The shortcuts the reference sends itself for two of its trackpad
         // gestures (feature B13): magnify posts ⌘= / ⌘− per 0.15 of pinch,
         // navigate posts ⌘[ / ⌘] when its keyboard switch is on.  The
         // gestures themselves need a private MultitouchSupport event.
-        Preset(title: "放大（⌘+=）", action: .key(code: 24, modifier: .command)),
-        Preset(title: "缩小（⌘+−）", action: .key(code: 27, modifier: .command)),
-        Preset(title: "后退（⌘+[）", action: .key(code: 33, modifier: .command)),
-        Preset(title: "前进（⌘+]）", action: .key(code: 30, modifier: .command)),
-        Preset(title: "⌘+空格", action: .key(code: 49, modifier: .command)),
+        Preset(title: L("放大（⌘+=）"), action: .key(code: 24, modifier: .command)),
+        Preset(title: L("缩小（⌘+−）"), action: .key(code: 27, modifier: .command)),
+        Preset(title: L("后退（⌘+[）"), action: .key(code: 33, modifier: .command)),
+        Preset(title: L("前进（⌘+]）"), action: .key(code: 30, modifier: .command)),
+        Preset(title: L("⌘+空格"), action: .key(code: 49, modifier: .command)),
         Preset(title: "⌥+Tab", action: .key(code: 48, modifier: .option)),
-        Preset(title: "⌃+⌘+空格", action: .shortcutAction(code: 49, modifiers: [.control, .command])),
-        Preset(title: "播放 / 暂停", action: .media(.playPause)),
-        Preset(title: "上一首", action: .media(.previous)),
-        Preset(title: "下一首", action: .media(.next)),
-        Preset(title: "音量 +", action: .media(.volumeUp)),
-        Preset(title: "音量 −", action: .media(.volumeDown)),
-        Preset(title: "静音", action: .media(.mute)),
-        Preset(title: "鼠标左键", action: .mouse(.left)),
-        Preset(title: "鼠标右键", action: .mouse(.right)),
-        Preset(title: "鼠标中键", action: .mouse(.middle)),
-        Preset(title: "锁定屏幕", action: .system(.lockScreen)),
-        Preset(title: "调度中心", action: .system(.missionControl)),
-        Preset(title: "应用窗口", action: .system(.appExpose)),
-        Preset(title: "启动台", action: .system(.launchpad)),
-        Preset(title: "显示桌面", action: .system(.showDesktop)),
-        Preset(title: "聚焦搜索", action: .system(.spotlight)),
-        Preset(title: "屏幕保护程序", action: .system(.screenSaver)),
-        Preset(title: "Typeless（短按 1/2/3 下选模式，长按说话，松开提交）", action: .typeless),
+        Preset(title: L("⌃+⌘+空格"), action: .shortcutAction(code: 49, modifiers: [.control, .command])),
+        Preset(title: L("播放 / 暂停"), action: .media(.playPause)),
+        Preset(title: L("上一首"), action: .media(.previous)),
+        Preset(title: L("下一首"), action: .media(.next)),
+        Preset(title: L("音量 +"), action: .media(.volumeUp)),
+        Preset(title: L("音量 −"), action: .media(.volumeDown)),
+        Preset(title: L("静音"), action: .media(.mute)),
+        Preset(title: L("鼠标左键"), action: .mouse(.left)),
+        Preset(title: L("鼠标右键"), action: .mouse(.right)),
+        Preset(title: L("鼠标中键"), action: .mouse(.middle)),
+        Preset(title: L("锁定屏幕"), action: .system(.lockScreen)),
+        Preset(title: L("调度中心"), action: .system(.missionControl)),
+        Preset(title: L("应用窗口"), action: .system(.appExpose)),
+        Preset(title: L("启动台"), action: .system(.launchpad)),
+        Preset(title: L("显示桌面"), action: .system(.showDesktop)),
+        Preset(title: L("聚焦搜索"), action: .system(.spotlight)),
+        Preset(title: L("屏幕保护程序"), action: .system(.screenSaver)),
+        Preset(title: L("Typeless（短按 1/2/3 下选模式，长按说话，松开提交）"), action: .typeless),
     ].enumerated().map { Preset(id: $0.offset, title: $0.element.title, action: $0.element.action) }
 }

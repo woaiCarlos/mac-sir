@@ -10,8 +10,8 @@ public enum TopSwipeDirection: String, Sendable, Equatable, CaseIterable {
 
     public var title: String {
         switch self {
-        case .left: return "向左"
-        case .right: return "向右"
+        case .left: return L("向左")
+        case .right: return L("向右")
         }
     }
 }

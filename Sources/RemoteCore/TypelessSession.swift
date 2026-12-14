@@ -228,7 +228,7 @@ public final class TypelessSession: ObservableObject {
 
     private func startRecognition() {
         guard authorizations.speech() == .authorized else {
-            message = "需要语音识别授权：在「设置 → 语音」页点「请求授权」"
+            message = L("需要语音识别授权：在「设置 → 语音」页点「请求授权」")
             return
         }
         do {
@@ -240,13 +240,13 @@ public final class TypelessSession: ObservableObject {
                 self?.message = error.description
             })
         } catch {
-            message = (error as? SpeechRecognitionError)?.description ?? "语音识别无法启动"
+            message = (error as? SpeechRecognitionError)?.description ?? L("语音识别无法启动")
         }
     }
 
     private func startCapture() {
         guard authorizations.microphone() == .authorized else {
-            message = "需要麦克风授权：在「设置 → 语音」页点「请求授权」"
+            message = L("需要麦克风授权：在「设置 → 语音」页点「请求授权」")
             return
         }
         do {
@@ -257,7 +257,7 @@ public final class TypelessSession: ObservableObject {
                 DispatchQueue.main.async { self?.message = error.description }
             })
         } catch {
-            message = (error as? MicrophoneCaptureError)?.description ?? "麦克风无法启动"
+            message = (error as? MicrophoneCaptureError)?.description ?? L("麦克风无法启动")
         }
     }
 

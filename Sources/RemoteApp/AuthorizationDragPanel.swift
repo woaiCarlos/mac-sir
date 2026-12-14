@@ -46,10 +46,10 @@ struct AuthorizationDragPanelView: View {
             AppDragSource()
                 .frame(width: 56, height: 56)
             VStack(alignment: .leading, spacing: Theme.Space.s4) {
-                Text("把我拖进左边的列表")
+                Text(L("把我拖进左边的列表"))
                     .font(Theme.ui(Theme.Size.s14, .semibold))
                     .foregroundStyle(Theme.fg)
-                Text("系统设置 → 隐私与安全性")
+                Text(L("系统设置 → 隐私与安全性"))
                     .font(Theme.ui(Theme.Size.s12))
                     .foregroundStyle(Theme.muted)
             }
@@ -60,7 +60,7 @@ struct AuthorizationDragPanelView: View {
                     .foregroundStyle(Theme.muted)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("关闭")
+            .accessibilityLabel(L("关闭"))
         }
         .padding(Theme.Space.s16)
         .background(

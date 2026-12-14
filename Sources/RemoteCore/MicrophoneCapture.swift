@@ -10,9 +10,9 @@ public enum MicrophoneCaptureError: Error, Equatable, CustomStringConvertible {
 
     public var description: String {
         switch self {
-        case .notAuthorized: return "没有麦克风授权"
-        case .noInput: return "这台 Mac 没有可用的输入设备"
-        case .failed(let message): return "麦克风启动失败：\(message)"
+        case .notAuthorized: return L("没有麦克风授权")
+        case .noInput: return L("这台 Mac 没有可用的输入设备")
+        case .failed(let message): return L("麦克风启动失败：%@", message)
         }
     }
 }

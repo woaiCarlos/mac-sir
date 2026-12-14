@@ -36,10 +36,10 @@ struct ButtonLearnView: View {
     }
 
     var body: some View {
-        ThemeSheet(title: "按键检测") {
+        ThemeSheet(title: L("按键检测")) {
             VStack(alignment: .leading, spacing: Theme.Space.s8) {
                 HStack {
-                    Text("按下遥控器上的每个按键，这里会显示识别到的按键与它的 HID usage；没映射的 usage 会单独列出来。")
+                    Text(L("按下遥控器上的每个按键，这里会显示识别到的按键与它的 HID usage；没映射的 usage 会单独列出来。"))
                         .font(Theme.ui(Theme.Size.s12))
                         .foregroundStyle(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
@@ -56,22 +56,22 @@ struct ButtonLearnView: View {
                     }
                 }
                 if let last = model.session.last {
-                    Text("最近一次：\(last.button.title) \(last.pressed ? "按下" : "松开") \(last.usage.description)")
+                    Text(L("最近一次：%@ %@ %@", last.button.title, last.pressed ? L("按下") : L("松开"), last.usage.description))
                         .font(Theme.mono())
                         .foregroundStyle(Theme.muted)
                 }
                 if !model.session.unknown.isEmpty {
-                    Text("未映射的 usage：" + model.session.unknown.prefix(5).map { $0.usage.description }.joined(separator: " "))
+                    Text(L("未映射的 usage：") + model.session.unknown.prefix(5).map { $0.usage.description }.joined(separator: " "))
                         .font(Theme.mono())
                         .foregroundStyle(Theme.warningInk)
                         .lineLimit(2)
                 }
             }
         } footer: {
-            Button("重新开始") { model.reset() }
+            Button(L("重新开始")) { model.reset() }
                 .buttonStyle(ThemeGhostButtonStyle())
             Spacer(minLength: 0)
-            Button("关闭", action: onClose)
+            Button(L("关闭"), action: onClose)
                 .buttonStyle(ThemeSecondaryButtonStyle())
         }
         .frame(width: 560, alignment: .leading)
@@ -87,7 +87,7 @@ struct ButtonLearnView: View {
                 .font(Theme.ui(Theme.Size.s14))
                 .foregroundStyle(seen ? Theme.fg : Theme.muted)
             Spacer(minLength: Theme.Space.s8)
-            Text(model.session.usage(for: button)?.description ?? "未检测")
+            Text(model.session.usage(for: button)?.description ?? L("未检测"))
                 .font(Theme.mono())
                 .foregroundStyle(Theme.muted)
         }

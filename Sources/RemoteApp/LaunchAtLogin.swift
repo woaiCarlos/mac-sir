@@ -1,5 +1,6 @@
 import AppKit
 import ServiceManagement
+import RemoteCore
 
 /// Registers the app as a login item.
 ///
@@ -24,11 +25,11 @@ final class LaunchAtLogin: ObservableObject {
     /// What the settings window shows next to the switch.
     var statusText: String {
         switch SMAppService.mainApp.status {
-        case .enabled: return "已启用"
-        case .requiresApproval: return "需要在系统设置里批准"
-        case .notRegistered: return "未启用"
-        case .notFound: return "未注册"
-        @unknown default: return "未知"
+        case .enabled: return L("已启用")
+        case .requiresApproval: return L("需要在系统设置里批准")
+        case .notRegistered: return L("未启用")
+        case .notFound: return L("未注册")
+        @unknown default: return L("未知")
         }
     }
 

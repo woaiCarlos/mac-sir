@@ -57,7 +57,7 @@ final class CalibrationSession: ObservableObject {
             if let result = PointerCalibration.derive(up: up, right: sample) {
                 step = .done(result)
             } else {
-                step = .failed("两步划的是同一条轴，判断不出哪条轴是横向。请重新开始，两步都划得直一些。")
+                step = .failed(L("两步划的是同一条轴，判断不出哪条轴是横向。请重新开始，两步都划得直一些。"))
             }
         }
     }

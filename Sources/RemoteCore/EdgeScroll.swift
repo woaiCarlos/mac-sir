@@ -9,7 +9,7 @@ public enum EdgeScrollBand: String, Sendable, Equatable, CaseIterable {
 
     public var title: String {
         switch self {
-        case .side: return "侧边"
+        case .side: return L("侧边")
         }
     }
 }

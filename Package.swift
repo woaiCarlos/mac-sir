@@ -16,6 +16,7 @@ let package = Package(
     targets: [
         .target(
             name: "RemoteCore",
+            resources: [.copy("Resources/Localization")],
             linkerSettings: [
                 .linkedFramework("Accelerate"),
                 .linkedFramework("AVFoundation"),

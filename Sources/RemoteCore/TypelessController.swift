@@ -10,9 +10,9 @@ public enum TypelessMode: String, Sendable, Equatable, CaseIterable {
 
     public var title: String {
         switch self {
-        case .dictate: return "口述"
-        case .translate: return "翻译"
-        case .ask: return "问任何问题"
+        case .dictate: return L("口述")
+        case .translate: return L("翻译")
+        case .ask: return L("问任何问题")
         }
     }
 
@@ -30,9 +30,9 @@ public enum TypelessMode: String, Sendable, Equatable, CaseIterable {
         case .dictate:
             return .available
         case .translate:
-            return .unavailable(reason: "翻译需要系统翻译框架，这一版没有接")
+            return .unavailable(reason: L("翻译需要系统翻译框架，这一版没有接"))
         case .ask:
-            return .unavailable(reason: "「问任何问题」需要云端服务，按范围不做")
+            return .unavailable(reason: L("「问任何问题」需要云端服务，按范围不做"))
         }
     }
 }
@@ -143,13 +143,13 @@ public struct TypelessController {
         case .idle:
             return ""
         case .counting(let presses):
-            return "已按 \(presses) 次，继续按选择模式"
+            return L("已按 %lld 次，继续按选择模式", presses)
         case .active(let mode):
-            return "\(mode.title)已启动，请按住 Siri 说话"
+            return L("%@已启动，请按住 Siri 说话", mode.title)
         case .listening(let mode):
-            return "\(mode.title)：正在听…"
+            return L("%@：正在听…", mode.title)
         case .pendingFinish(let mode):
-            return "\(mode.title)：等待单击 Siri 结束"
+            return L("%@：等待单击 Siri 结束", mode.title)
         }
     }
 

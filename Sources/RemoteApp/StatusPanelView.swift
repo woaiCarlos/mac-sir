@@ -92,7 +92,7 @@ struct StatusPanelView: View {
             Spacer(minLength: Theme.Space.s8)
             VStack(alignment: .trailing, spacing: Theme.Space.s4) {
                 ThemeChip(tone: status.isConnected ? .ok : .warn,
-                          text: status.isConnected ? "已连接" : "未连接")
+                          text: status.isConnected ? L("已连接") : L("未连接"))
                 if status.isConnected {
                     HStack(spacing: 4) {
                         Image(systemName: batterySymbol)
@@ -102,14 +102,14 @@ struct StatusPanelView: View {
                             .monospacedDigit()
                     }
                     .foregroundStyle(Theme.fg2)
-                    .accessibilityLabel("电量 \(batteryText)")
+                    .accessibilityLabel(L("电量 %@", batteryText))
                 }
             }
         }
     }
 
     private var modelLine: String {
-        guard status.isConnected else { return "蓝牙已开启 · 等待接入" }
+        guard status.isConnected else { return L("蓝牙已开启 · 等待接入") }
         guard let productID = status.productID else { return "Siri Remote" }
         return String(format: "Siri Remote · 0x%04X", productID)
     }
@@ -145,15 +145,15 @@ struct StatusPanelView: View {
         if !status.isConnected {
             ThemeBanner(tone: .accent,
                         icon: "bluetooth",
-                        title: "把遥控器靠近 Mac",
-                        message: "按任意键唤醒它，连上后这里会立刻变成已连接。")
+                        title: L("把遥控器靠近 Mac"),
+                        message: L("按任意键唤醒它，连上后这里会立刻变成已连接。"))
         }
         if !problems.isEmpty {
             ThemeBanner(tone: .warn,
                         icon: "exclamationmark.triangle",
-                        title: "\(problems.count) 项需要处理",
+                        title: L("%lld 项需要处理", problems.count),
                         message: problems.joined(separator: "\n")) {
-                Button("打开权限页…") { openPermissions() }
+                Button(L("打开权限页…")) { openPermissions() }
                     .buttonStyle(ThemePrimaryButtonStyle())
             }
         }
@@ -175,20 +175,20 @@ struct StatusPanelView: View {
     private var problems: [String] {
         var list: [String] = []
         if !permissions.inputMonitoring {
-            list.append("输入监控未授权：遥控器的按键不会生效")
+            list.append(L("输入监控未授权：遥控器的按键不会生效"))
         }
         if !permissions.accessibility {
-            list.append("辅助功能未授权：注入的点击和按键不会生效")
+            list.append(L("辅助功能未授权：注入的点击和按键不会生效"))
         }
         if status.captureTone == .bad {
-            let reason = status.captureDaemonConnected ? "抓包通道没有工作（\(status.captureState)）" : "抓包守护进程没有在运行"
-            list.append("\(reason)：Siri 语音和 HCI 面板不可用")
+            let reason = status.captureDaemonConnected ? L("抓包通道没有工作（%@）", String(describing: status.captureState)) : L("抓包守护进程没有在运行")
+            list.append(L("%@：Siri 语音和 HCI 面板不可用", reason))
         }
         if status.captureDaemonIsOld {
-            list.append("抓包守护进程是旧版：在权限页重新安装一次，语音才会按需抓包")
+            list.append(L("抓包守护进程是旧版：在权限页重新安装一次，语音才会按需抓包"))
         }
         if microphoneInstalledButUnusable {
-            list.append("虚拟麦克风已安装，但系统没有列出这支设备")
+            list.append(L("虚拟麦克风已安装，但系统没有列出这支设备"))
         }
         return list
     }
@@ -205,10 +205,10 @@ struct StatusPanelView: View {
 
     private var footer: some View {
         HStack {
-            Button("设置…") { openSettings() }
+            Button(L("设置…")) { openSettings() }
                 .buttonStyle(ThemeSecondaryButtonStyle())
             Spacer(minLength: Theme.Space.s8)
-            Button("退出") { NSApp.terminate(nil) }
+            Button(L("退出")) { NSApp.terminate(nil) }
                 .buttonStyle(ThemeGhostButtonStyle())
         }
     }

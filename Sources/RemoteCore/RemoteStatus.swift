@@ -110,7 +110,7 @@ public final class RemoteStatus: ObservableObject {
     public func note(button: RemoteButton) {
         lastButton = button
         buttonCount += 1
-        append("按键 \(button.title)")
+        append(L("按键 %@", button.title))
     }
 
     /// Records a touch frame.

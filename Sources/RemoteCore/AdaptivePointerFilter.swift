@@ -44,9 +44,9 @@ public enum AdaptiveFilterResponse: String, CaseIterable, Codable, Sendable {
     /// The name shown in the settings window.
     public var title: String {
         switch self {
-        case .smooth: return "平滑"
-        case .balanced: return "均衡"
-        case .responsive: return "跟手"
+        case .smooth: return L("平滑")
+        case .balanced: return L("均衡")
+        case .responsive: return L("跟手")
         }
     }
 }

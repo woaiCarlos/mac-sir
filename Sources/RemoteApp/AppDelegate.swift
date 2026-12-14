@@ -309,7 +309,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         probe.onReading = { [weak self] reading in
             Task { @MainActor in
                 self?.status.battery = reading
-                self?.status.append("电量 \(reading.summary)")
+                self?.status.append(L("电量 %@", reading.summary))
             }
         }
         probe.onLog = { message in appLog.info("battery: \(message, privacy: .public)") }
@@ -441,7 +441,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         interceptor.onSuppress = { [weak self] summary in
             Task { @MainActor in
-                self?.status.append("拦截系统事件：\(summary)")
+                self?.status.append(L("拦截系统事件：%@", summary))
                 appLog.info("suppressed system event: \(summary, privacy: .public)")
             }
         }
@@ -695,7 +695,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             ("guide", AnyView(GuideView(onClose: {}).frame(width: 480, height: 700))),
             ("release-notes", AnyView(ReleaseNotesView(onClose: {}).frame(width: 520, height: 700))),
             ("settings-voice", AnyView(SettingsTabPreview(tab: .voice, status: status, mappings: mappings, pointer: pointerSettings, profiles: profiles, typeless: typelessSettings).frame(width: 580, height: 760))),
-            ("typeless-overlay", AnyView(TypelessOverlayView(session: TypelessSession.preview(mode: .dictate, title: "口述：正在听…", bands: (0..<64).map { Float($0 % 17) / 17 }, transcript: "这是一段识别出来的文字", message: nil)).frame(width: 380, height: 240))),
+            ("typeless-overlay", AnyView(TypelessOverlayView(session: TypelessSession.preview(mode: .dictate, title: L("口述：正在听…"), bands: (0..<64).map { Float($0 % 17) / 17 }, transcript: L("这是一段识别出来的文字"), message: nil)).frame(width: 380, height: 240))),
             ("authorization-drag", AnyView(AuthorizationDragPanelView(onClose: {})
                 .frame(width: 360, height: 110))),
         ].map { name, view in
@@ -1930,7 +1930,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let mouse = dragLock.reset() { click(mouse, pressed: false) }
         surfaceDrag = true
         appLog.info("press hold → 左键锁定，移动触摸面即可拖动，再按一下退出")
-        dragHint.show("拖动已锁定 · 再按一下退出")
+        dragHint.show(L("拖动已锁定 · 再按一下退出"))
         if pendingMappedClicks[.left] != nil {
             // The mapping already put the left button down; the lock owns it
             // from here on, so the books must not keep the press of the
@@ -1948,7 +1948,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard surfaceDrag else { return }
         surfaceDrag = false
         appLog.info("press hold → 左键解锁")
-        dragHint.show("已退出拖动")
+        dragHint.show(L("已退出拖动"))
         click(.left, pressed: false)
     }
 
@@ -2812,29 +2812,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "关于 mac-sir",
+        appMenu.addItem(withTitle: L("关于 mac-sir"),
                         action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
                         keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "退出 mac-sir",
+        appMenu.addItem(withTitle: L("退出 mac-sir"),
                         action: #selector(NSApplication.terminate(_:)),
                         keyEquivalent: "q")
         appItem.submenu = appMenu
         mainMenu.addItem(appItem)
 
         let windowItem = NSMenuItem()
-        let windowMenu = NSMenu(title: "窗口")
-        let main = windowMenu.addItem(withTitle: "主窗口", action: #selector(openSettings), keyEquivalent: "0")
+        let windowMenu = NSMenu(title: L("窗口"))
+        let main = windowMenu.addItem(withTitle: L("主窗口"), action: #selector(openSettings), keyEquivalent: "0")
         main.target = self
         windowMenu.addItem(.separator())
         // The two standard items every Mac app has.  They were missing:
         // AppKit only adds "Close All" to a windows menu, so ⌘M did nothing
         // even though the settings window can be miniaturized.  No target:
         // the action goes down the responder chain to the key window.
-        windowMenu.addItem(withTitle: "最小化", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
-        windowMenu.addItem(withTitle: "缩放", action: #selector(NSWindow.performZoom(_:)), keyEquivalent: "")
+        windowMenu.addItem(withTitle: L("最小化"), action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        windowMenu.addItem(withTitle: L("缩放"), action: #selector(NSWindow.performZoom(_:)), keyEquivalent: "")
         windowMenu.addItem(.separator())
-        windowMenu.addItem(withTitle: "关闭", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        windowMenu.addItem(withTitle: L("关闭"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         windowItem.submenu = windowMenu
         mainMenu.addItem(windowItem)
 
@@ -2970,7 +2970,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // it when the user closes it: the next open would then read a
         // dangling pointer and crash in objc_retain.
         window.isReleasedWhenClosed = false
-        window.title = "按键检测"
+        window.title = L("按键检测")
         window.contentView = hosting
         centerOnPointerScreen(window)
         learnWindow = window
@@ -3004,7 +3004,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // it when the user closes it: the next open would then read a
         // dangling pointer and crash in objc_retain.
         window.isReleasedWhenClosed = false
-        window.title = "配置备份"
+        window.title = L("配置备份")
         window.contentView = hosting
         centerOnPointerScreen(window)
         backupWindow = window
@@ -3037,7 +3037,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // it when the user closes it: the next open would then read a
         // dangling pointer and crash in objc_retain.
         window.isReleasedWhenClosed = false
-        window.title = "HCI 面板"
+        window.title = L("HCI 面板")
         window.contentView = hosting
         centerOnPointerScreen(window)
         hciPanelWindow = window
@@ -3082,7 +3082,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // it when the user closes it: the next open would then read a
         // dangling pointer and crash in objc_retain.
         window.isReleasedWhenClosed = false
-        window.title = "指针校准"
+        window.title = L("指针校准")
         window.contentView = hosting
         centerOnPointerScreen(window)
         calibrationWindow = window
@@ -3139,7 +3139,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // it when the user closes it: the next open would then read a
         // dangling pointer and crash in objc_retain.
         window.isReleasedWhenClosed = false
-        window.title = "使用指南"
+        window.title = L("使用指南")
         window.contentView = hosting
         centerOnPointerScreen(window)
         guideWindow = window
@@ -3167,7 +3167,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // it when the user closes it: the next open would then read a
         // dangling pointer and crash in objc_retain.
         window.isReleasedWhenClosed = false
-        window.title = "版本说明"
+        window.title = L("版本说明")
         window.contentView = hosting
         centerOnPointerScreen(window)
         releaseNotesWindow = window

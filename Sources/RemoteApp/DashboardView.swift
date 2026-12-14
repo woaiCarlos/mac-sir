@@ -127,8 +127,8 @@ struct DashboardView: View {
                 id: "device",
                 icon: status.isConnected ? "tv.fill" : "tv",
                 tint: status.isConnected ? Glass.green : Glass.orange,
-                title: "设备连接",
-                status: status.isConnected ? "遥控器已连接" : "遥控器未连接",
+                title: L("设备连接"),
+                status: status.isConnected ? L("遥控器已连接") : L("遥控器未连接"),
                 detail: deviceDetail,
                 badge: status.isConnected ? "ONLINE" : "OFFLINE",
                 destination: .diagnostics),
@@ -136,55 +136,55 @@ struct DashboardView: View {
                 id: "mapping",
                 icon: "keyboard",
                 tint: Glass.purple,
-                title: "按键映射",
-                status: customised == 0 ? "全部按键用默认动作" : "\(customised) 个按键已自定义",
-                detail: "最后按键：\(status.lastButton?.title ?? "—")",
+                title: L("按键映射"),
+                status: customised == 0 ? L("全部按键用默认动作") : L("%lld 个按键已自定义", customised),
+                detail: L("最后按键：%@", status.lastButton?.title ?? "—"),
                 destination: .mapping),
             DashboardCardModel(
                 id: "pointer",
                 icon: "cursorarrow.motionlines",
                 tint: Glass.blue,
-                title: "指针",
-                status: pointer.settings.isEnabled ? "指针已启用" : "指针已关闭",
-                detail: "档位 \(tiers.settings.tier.title) · 响应 \(original.settings.response.title)",
+                title: L("指针"),
+                status: pointer.settings.isEnabled ? L("指针已启用") : L("指针已关闭"),
+                detail: L("档位 %@ · 响应 %@", tiers.settings.tier.title, original.settings.response.title),
                 destination: .pointer),
             DashboardCardModel(
                 id: "scroll",
                 icon: "scroll",
                 tint: Glass.orange,
-                title: "滚动",
-                status: pointer.settings.edgeScrollEnabled ? "边缘滚动已启用" : "边缘滚动已关闭",
-                detail: "带宽 \(String(format: "%.2f", pointer.settings.edgeScrollWidth)) · 已收到 \(status.touchCount) 帧触摸",
+                title: L("滚动"),
+                status: pointer.settings.edgeScrollEnabled ? L("边缘滚动已启用") : L("边缘滚动已关闭"),
+                detail: L("带宽 %@ · 已收到 %lld 帧触摸", String(format: "%.2f", pointer.settings.edgeScrollWidth), status.touchCount),
                 destination: .scroll),
             DashboardCardModel(
                 id: "voice",
                 icon: "waveform",
                 tint: Glass.green,
-                title: "语音",
-                status: driverInstalled ? "语音虚拟麦克风已安装" : "语音虚拟麦克风未安装",
-                detail: "虚拟麦克风驱动：\(driverInstalled ? "已安装" : "未安装")",
+                title: L("语音"),
+                status: driverInstalled ? L("语音虚拟麦克风已安装") : L("语音虚拟麦克风未安装"),
+                detail: L("虚拟麦克风驱动：%@", driverInstalled ? L("已安装") : L("未安装")),
                 destination: .voice),
             DashboardCardModel(
                 id: "permissions",
                 icon: "lock.shield",
                 tint: granted == 2 ? Glass.green : Glass.orange,
-                title: "权限",
-                status: "\(granted)/2 项已授权",
-                detail: "输入监控\(inputMonitoring ? "已授权" : "未授权") · 辅助功能\(accessibility ? "已授权" : "未授权")",
+                title: L("权限"),
+                status: L("%lld/2 项已授权", granted),
+                detail: L("输入监控%@ · 辅助功能%@", inputMonitoring ? L("已授权") : L("未授权"), accessibility ? L("已授权") : L("未授权")),
                 destination: .permissions),
             DashboardCardModel(
                 id: "capture",
                 icon: "antenna.radiowaves.left.and.right",
                 tint: status.captureDaemonConnected ? Glass.cyan : Glass.orange,
-                title: "抓包",
-                status: status.captureDaemonConnected ? "抓包守护进程已连接" : "抓包守护进程未连接",
-                detail: status.captureStatus?.summary ?? "触摸来源：\(status.touchRoute.title)",
+                title: L("抓包"),
+                status: status.captureDaemonConnected ? L("抓包守护进程已连接") : L("抓包守护进程未连接"),
+                detail: status.captureStatus?.summary ?? L("触摸来源：%@", status.touchRoute.title),
                 destination: .diagnostics)
         ]
     }
 
     private var deviceDetail: String {
-        guard status.isConnected else { return "等待遥控器接入" }
+        guard status.isConnected else { return L("等待遥控器接入") }
         let name = status.deviceName.isEmpty ? "Siri Remote" : status.deviceName
         guard let product = status.productID else { return name }
         return "\(name) · 0x\(String(format: "%04X", product))"
@@ -200,16 +200,16 @@ struct DashboardView: View {
                 .frame(width: 28, height: 28)
                 .background(Circle().fill(Theme.accentSoft))
             VStack(alignment: .leading, spacing: 2) {
-                Text("当前操作")
+                Text(L("当前操作"))
                     .font(Theme.ui(Theme.Size.s14, .medium))
                     .foregroundStyle(Theme.fg)
-                Text(status.recentEvents.first ?? "等待遥控器输入")
+                Text(status.recentEvents.first ?? L("等待遥控器输入"))
                     .font(Theme.ui(Theme.Size.s12))
                     .foregroundStyle(Theme.muted)
                     .lineLimit(1)
             }
             Spacer(minLength: Theme.Space.s8)
-            Text("触摸 \(status.touchCount) 帧 · 按键 \(status.buttonCount) 次")
+            Text(L("触摸 %lld 帧 · 按键 %lld 次", status.touchCount, status.buttonCount))
                 .font(Theme.ui(Theme.Size.s12))
                 .foregroundStyle(Theme.muted)
                 .monospacedDigit()

@@ -156,13 +156,13 @@ public enum RemoteDeviceSelection {
     public static func summary(devices: [RemoteDeviceIdentity],
                                preference: RemoteDevicePreference) -> String {
         if preference.isAutomatic {
-            return devices.isEmpty ? "没有已连接的遥控器" : "自动（\(devices.count) 台已连接）"
+            return devices.isEmpty ? L("没有已连接的遥控器") : L("自动（%lld 台已连接）", devices.count)
         }
-        guard let preferred = preference.preferredDeviceID else { return "自动" }
+        guard let preferred = preference.preferredDeviceID else { return L("自动") }
         if let device = devices.first(where: { $0.identityForms.contains(preferred) }) {
-            return "只使用 \(device.title)"
+            return L("只使用 %@", device.title)
         }
-        return "首选遥控器（\(preferred)）没有连接，其它遥控器也不会生效"
+        return L("首选遥控器（%@）没有连接，其它遥控器也不会生效", preferred)
     }
 }
 

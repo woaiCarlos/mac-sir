@@ -12,6 +12,10 @@ setvbuf(stdout, nil, _IOLBF, 0)
 //   swift run remote-selftest
 // Exits with 0 when every check passes, 1 otherwise.
 
+// The interface strings are asserted in Chinese below. Pin the language so a
+// run on an English machine checks the same text.
+Localization.select(.simplifiedChinese)
+
 var failures = 0
 var checks = 0
 
@@ -9730,6 +9734,44 @@ do {
     expectEqual(HCIDaemonInstall.state(installed: directory, plist: plist, bundled: bundled), .unknown,
                 "a path that cannot be read is not a daemon that can be compared")
 }
+
+// --- localization ----------------------------------------------------------
+// The tables have to cover the same keys, the Chinese one is the identity map,
+// and no English entry may still contain Chinese.
+let chineseTable = Localization.entries(for: .simplifiedChinese)
+let englishTable = Localization.entries(for: .english)
+expect(chineseTable.count > 400, "the Chinese table is loaded (\(chineseTable.count) entries)")
+expectEqual(englishTable.count, chineseTable.count, "both tables have the same number of entries")
+expect(chineseTable.allSatisfy { $0.key == $0.value }, "the Chinese table maps every key to itself")
+let containsHan = { (text: String) in
+    text.unicodeScalars.contains { $0.value >= 0x4E00 && $0.value <= 0x9FFF }
+}
+let leaking = englishTable.filter { containsHan($0.value) }
+expect(leaking.isEmpty, "no English entry still contains Chinese (\(leaking.count) left)")
+
+expectEqual(InterfaceLanguage.matchingSystem(preferred: ["zh-Hans", "en-US"]), .simplifiedChinese,
+            "a Chinese system gets Chinese")
+expectEqual(InterfaceLanguage.matchingSystem(preferred: ["zh-Hant-TW"]), .simplifiedChinese,
+            "every Chinese variant gets Chinese")
+expectEqual(InterfaceLanguage.matchingSystem(preferred: ["en-GB"]), .english,
+            "an English system gets English")
+expectEqual(InterfaceLanguage.matchingSystem(preferred: ["de-DE"]), .english,
+            "any other language gets English")
+expectEqual(InterfaceLanguage.matchingSystem(preferred: []), .english,
+            "no preference falls back to English")
+
+Localization.select(.english)
+expectEqual(L("已连接"), "Connected", "a known key comes back in English")
+expectEqual(L("触摸 %lld 帧 · 按键 %lld 次", 3, 7), "3 touch frames · 7 button presses",
+            "format arguments are applied")
+expectEqual(L("侧带\n%@", "12%"), "Side band\n12%", "a key with a newline resolves")
+var localizationKeysChecked = 0
+for (key, value) in englishTable where Localization.string(key) == value {
+    localizationKeysChecked += 1
+}
+expectEqual(localizationKeysChecked, englishTable.count, "every English entry resolves to its own text")
+Localization.select(.simplifiedChinese)
+expectEqual(L("已连接"), "已连接", "Chinese comes back unchanged")
 
 print("")
 if failures == 0 {

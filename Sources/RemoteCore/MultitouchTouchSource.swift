@@ -189,9 +189,9 @@ public final class MultitouchTouchSource {
 
         public var description: String {
             switch self {
-            case .frameworkNotFound: return "MultitouchSupport 无法加载"
-            case let .symbolMissing(name): return "MultitouchSupport 缺少符号 " + name
-            case .noDevice: return "没有找到可用的多点触控设备"
+            case .frameworkNotFound: return L("MultitouchSupport 无法加载")
+            case let .symbolMissing(name): return L("MultitouchSupport 缺少符号 ") + name
+            case .noDevice: return L("没有找到可用的多点触控设备")
             }
         }
     }

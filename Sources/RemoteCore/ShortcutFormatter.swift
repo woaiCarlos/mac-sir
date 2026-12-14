@@ -12,7 +12,7 @@ public enum ShortcutFormatter {
     public static func title(for action: RemoteAction) -> String {
         switch action {
         case .none:
-            return "禁用"
+            return L("禁用")
         case let .key(code, modifier):
             return shortcutTitle(code: code, modifiers: modifier.map { [$0] } ?? [])
         case let .shortcut(code, modifiers):
@@ -20,26 +20,26 @@ public enum ShortcutFormatter {
         case let .modifierKeys(keyCodes):
             let modifiers = keyCodes.compactMap { KeyboardModifierCapture.modifier(forKeyCode: $0) }
             let ordered = ModifierKey.displayOrder.filter { modifiers.contains($0) }
-            guard !ordered.isEmpty else { return "修饰键" }
+            guard !ordered.isEmpty else { return L("修饰键") }
             return ordered.map(\.symbol).joined(separator: "+")
         case let .media(key):
             return key.title
         case let .text(text):
-            return "文本「\(text)」"
+            return L("文本「%@」", text)
         case let .paste(text):
-            return "粘贴「\(text)」"
+            return L("粘贴「%@」", text)
         case let .mouse(button):
             return button.title
         case let .system(action):
             return action.title
         case let .launchApp(_, name):
-            return "启动「\(name)」"
+            return L("启动「%@」", name)
         case let .script(source):
-            return "脚本（\(Self.lineCount(of: source)) 行）"
+            return L("脚本（%lld 行）", Self.lineCount(of: source))
         case .dictation:
-            return "系统听写"
+            return L("系统听写")
         case .typeless:
-            return "Typeless（短按 1/2/3 下选模式，长按说话，松开提交）"
+            return L("Typeless（短按 1/2/3 下选模式，长按说话，松开提交）")
         }
     }
 
@@ -64,7 +64,7 @@ public enum ShortcutFormatter {
         let symbols = ModifierKey.displayOrder
             .filter { modifiers.contains($0) }
             .map(\.symbol)
-        let key = keyName(for: code) ?? "键 \(code)"
+        let key = keyName(for: code) ?? L("键 %lld", Int(code))
         guard !symbols.isEmpty else { return key }
         return symbols.joined(separator: "+") + "+" + key
     }
@@ -85,8 +85,8 @@ public enum ShortcutFormatter {
         0x19: "9", 0x1A: "7", 0x1C: "8", 0x1D: "0",
         0x18: "=", 0x1B: "-", 0x1E: "]", 0x21: "[", 0x27: "'", 0x29: ";",
         0x2A: "\\", 0x2B: ",", 0x2C: "/", 0x2F: ".", 0x32: "\u{60}",
-        0x24: "回车", 0x30: "Tab", 0x31: "空格", 0x33: "退格", 0x35: "Esc",
-        0x75: "前删", 0x73: "Home", 0x77: "End", 0x74: "PageUp", 0x79: "PageDown",
+        0x24: L("回车"), 0x30: "Tab", 0x31: L("空格"), 0x33: L("退格"), 0x35: "Esc",
+        0x75: L("前删"), 0x73: "Home", 0x77: "End", 0x74: "PageUp", 0x79: "PageDown",
         0x7B: "←", 0x7C: "→", 0x7D: "↓", 0x7E: "↑",
         0x7A: "F1", 0x78: "F2", 0x63: "F3", 0x76: "F4", 0x60: "F5", 0x61: "F6",
         0x62: "F7", 0x64: "F8", 0x65: "F9", 0x6D: "F10", 0x67: "F11", 0x6F: "F12",

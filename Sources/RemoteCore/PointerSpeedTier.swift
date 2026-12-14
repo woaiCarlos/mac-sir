@@ -36,10 +36,10 @@ public enum PointerSpeedTier: Int, Sendable, Equatable, Codable, CaseIterable {
 
     public var title: String {
         switch self {
-        case .precise: return "精准"
-        case .balanced: return "均衡"
-        case .fast: return "快速"
-        case .maximum: return "最大"
+        case .precise: return L("精准")
+        case .balanced: return L("均衡")
+        case .fast: return L("快速")
+        case .maximum: return L("最大")
         }
     }
 

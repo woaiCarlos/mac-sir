@@ -84,15 +84,15 @@ public struct HCIDaemonStatus: Codable, Equatable, Sendable {
     public var summary: String {
         switch toolState {
         case .starting:
-            return "抓包工具启动中"
+            return L("抓包工具启动中")
         case .running:
-            return "抓包运行中（\(packetCount) 包 / \(reportCount) 报告）"
+            return L("抓包运行中（%lld 包 / %lld 报告）", packetCount, reportCount)
         case .exited:
-            return detail.isEmpty ? "抓包工具已退出" : "抓包工具已退出：\(detail)"
+            return detail.isEmpty ? L("抓包工具已退出") : L("抓包工具已退出：%@", detail)
         case .missing:
-            return "未找到抓包工具"
+            return L("未找到抓包工具")
         case .standby:
-            return "按需待命：说话或打开 HCI 面板时才抓包"
+            return L("按需待命：说话或打开 HCI 面板时才抓包")
         }
     }
 

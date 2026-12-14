@@ -379,7 +379,7 @@ public final class A1962VoiceCapture: VoiceAudioCapturing {
 
     private func startFallback(run: Int) throws {
         guard let fallback else {
-            throw MicrophoneCaptureError.failed("遥控器语音不可用，也没有可用的麦克风")
+            throw MicrophoneCaptureError.failed(L("遥控器语音不可用，也没有可用的麦克风"))
         }
         lock.lock()
         fallbackStarted = true

@@ -48,8 +48,8 @@ public struct RemoteBatteryChargingState: Equatable, Sendable {
 
     /// What the panel shows.
     public var title: String {
-        guard isKnown else { return "未知" }
-        return isExternallyPowered ? "已接电源" : "电池供电"
+        guard isKnown else { return L("未知") }
+        return isExternallyPowered ? L("已接电源") : L("电池供电")
     }
 
     /// The line the reference writes into its log.
@@ -86,7 +86,7 @@ public struct RemoteBatteryReading: Equatable, Sendable {
 
     /// What the panel and the diagnostics page show.
     public var summary: String {
-        let levelText = level.map { "\($0)%" } ?? "电量未知"
+        let levelText = level.map { "\($0)%" } ?? L("电量未知")
         return charging.isKnown ? "\(levelText) · \(charging.title)" : levelText
     }
 }

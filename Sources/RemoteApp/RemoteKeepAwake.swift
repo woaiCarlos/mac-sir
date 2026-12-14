@@ -46,12 +46,12 @@ final class RemoteKeepAwake: ObservableObject {
 
     /// What the settings window shows next to the switch.
     var statusText: String {
-        if !isEnabled { return "未启用" }
+        if !isEnabled { return L("未启用") }
         if !connectedProductIDs.contains(Int(RemoteSensorKeepAwakePolicy.supportedProductID)) {
-            return "需要连上二代 A1962（0x026D）"
+            return L("需要连上二代 A1962（0x026D）")
         }
-        if !screenIsAwake { return "屏幕休眠中，遥控器可以休眠" }
-        return isActive ? "保持唤醒中（每 30 秒写一次）" : "未启动"
+        if !screenIsAwake { return L("屏幕休眠中，遥控器可以休眠") }
+        return isActive ? L("保持唤醒中（每 30 秒写一次）") : L("未启动")
     }
 
     /// Starts or stops the pings.
