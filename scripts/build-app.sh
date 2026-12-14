@@ -23,6 +23,11 @@ rm -rf "$BUNDLE"
 mkdir -p "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources"
 cp "$BUILD_DIR/$APP_NAME" "$BUNDLE/Contents/MacOS/$APP_NAME"
 
+# The binaries keep the source paths of the machine that built them in their
+# debug info, and a home directory in a release is nobody's business.  Strip
+# before signing: a strip afterwards would invalidate the signature.
+strip -S -x "$BUNDLE/Contents/MacOS/$APP_NAME"
+
 # The virtual microphone plug-in travels inside the app, so the voice page can
 # install it without a terminal.
 if [ -d "$ROOT/dist/A1962Audio.driver" ]; then
@@ -35,6 +40,7 @@ fi
 # the launch daemon plist and the install script next to it.
 if [ -x "$BUILD_DIR/mac-sir-hci-daemon" ]; then
     cp "$BUILD_DIR/mac-sir-hci-daemon" "$BUNDLE/Contents/Resources/"
+    strip -S -x "$BUNDLE/Contents/Resources/mac-sir-hci-daemon"
     cp "$ROOT/scripts/install-hci-daemon.sh" "$BUNDLE/Contents/Resources/"
     cp "$ROOT/scripts/com.mac-sir.hci.plist" "$BUNDLE/Contents/Resources/"
     echo "==> bundled the capture daemon installer"
@@ -68,7 +74,7 @@ cat > "$BUNDLE/Contents/Info.plist" <<'PLIST'
     <key>CFBundleExecutable</key><string>mac-sir</string>
     <key>CFBundleIconFile</key><string>mac-sir.icns</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>0.107.0</string>
+    <key>CFBundleShortVersionString</key><string>1.0.0</string>
     <key>CFBundleVersion</key><string>1</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>LSUIElement</key><true/>
