@@ -1,0 +1,25 @@
+# build output
+.build/
+dist/
+*.o
+*.dSYM/
+
+# local signing material - never commit a keychain or a certificate
+.signing.keychain-db
+*.keychain-db
+*.p12
+*.cer
+*.mobileprovision
+
+# scratch
+work/
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+
+# editors
+.vscode/
+.idea/
+*.xcuserstate
+xcuserdata/

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.mac-sir.hci</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/libexec/mac-sir/mac-sir-hci-daemon</string>
+        <string>--serve</string>
+        <string>/var/run/mac-sir/hci.sock</string>
+        <string>--packetlogger</string>
+        <string>__PACKETLOGGER__</string>
+        <string>--status</string>
+        <string>/var/run/mac-sir/status.json</string>
+        <string>--raw</string>
+        <string>/var/log/mac-sir/hci-raw.log</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    <key>StandardOutPath</key>
+    <string>/var/log/mac-sir/hci-daemon.log</string>
+    <key>StandardErrorPath</key>
+    <string>/var/log/mac-sir/hci-daemon.log</string>
+</dict>
+</plist>
