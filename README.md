@@ -1,28 +1,92 @@
+<div align="center">
+
+<img src="assets/logo.png" width="112" alt="mac-sir">
+
 # mac-sir
 
-用 **Apple TV Siri Remote（A1962）** 控制 Mac 的菜单栏小工具。按键映射、触摸面当触控板、边缘滚动、手势、按住 Siri 说话走虚拟麦克风、电量显示，都在一个常驻菜单栏的 app 里。
+**把 Apple TV 的 Siri Remote（A1962）变成 Mac 的遥控器。**
 
-> 只支持 A1962（一代 PID `0x0266` / 二代 PID `0x026D`）。
-> A2854、A2540 等新代遥控器不在范围内：它们的输入报告格式不同。
+按键映射、触控板指针、边缘滚动、手势，还有按住 Siri 直接说话进系统听写——一个常驻菜单栏的小工具。
 
-## 它做什么
+<p>
+  <a href="https://github.com/woaiCarlos/mac-sir/releases/latest"><img src="https://img.shields.io/github/v/release/woaiCarlos/mac-sir?style=flat-square&label=release" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/woaiCarlos/mac-sir?style=flat-square" alt="License"></a>
+  <img src="https://img.shields.io/badge/macOS-13%2B-blue?style=flat-square" alt="macOS 13+">
+  <img src="https://img.shields.io/badge/Apple%20Silicon-arm64-lightgrey?style=flat-square" alt="arm64">
+  <a href="https://github.com/woaiCarlos/mac-sir/releases"><img src="https://img.shields.io/github/downloads/woaiCarlos/mac-sir/total?style=flat-square" alt="Downloads"></a>
+</p>
 
-| 能力 | 说明 |
+<img src="assets/screenshot.png" width="900" alt="mac-sir 设置窗口">
+
+</div>
+
+---
+
+## 功能一览
+
+| 功能 | 说明 |
 |---|---|
-| 按键映射 | 16 个按键各自映射到键盘按键、鼠标键、快捷键、文本、脚本、系统动作或启动某个 app |
-| 触摸面当触控板 | 手指放上去就移动指针，不用按压；速度、死区、曲线、轴向可调 |
-| 点击与拖拽 | 轻触左键、长按拖拽、中键/右键可绑到任意键上 |
-| 边缘滚动 | 触摸面一侧的窄条变成滚轮，带惯性；默认关闭 |
+| 按键映射 | 16 个按键各自映射到键盘按键、鼠标键、快捷键、一段文本、AppleScript、系统动作或启动某个 App |
+| 触控板指针 | 手指放上触摸面就移动指针，不用按压；速度、死区、曲线、轴向可调 |
+| 点击与拖拽 | 轻触左键、长按拖拽，中键 / 右键可绑到任意键上 |
+| 边缘滚动 | 触摸面一侧的窄条变成滚轮，带惯性，左右手和宽度可调 |
 | 手势 | 长按、双击、双键组合，每个手势可以给不同动作 |
-| 按 app 切换映射 | 前台 app 变化时自动切换配置集 |
-| 语音转写 | 按住 Siri 键，遥控器麦克风的音频经虚拟声卡送进系统听写，文字落进当前输入框 |
-| 电量 | 读 BLE 电池服务，显示在状态面板 |
-| 连接岛 | 遥控器连上时弹出一个材质胶囊（型号 + 电量），几秒后收起 |
-| 自检 | 一个不依赖 XCTest 的 `remote-selftest`，覆盖协议解码、指针滤波、动作映射等纯逻辑 |
+| 按 App 切换配置 | 前台 App 变化时自动切换映射集 |
+| 语音输入 | 按住 Siri 说话，遥控器麦克风的声音送进系统听写，文字落进当前输入框 |
+| 电量与连接岛 | 读 BLE 电池服务；遥控器连上时弹出一个材质胶囊（型号 + 电量），几秒后收起 |
+| 权限面板 | 输入监控 / 辅助功能 / 蓝牙的状态一眼可见，一键跳到系统设置 |
+| 诊断 | 抓包面板、按键学习、连接日志，排查"为什么没反应"用 |
 
-## 构建
+## 支持的设备
 
-需要 macOS 13 以上和 Xcode 命令行工具（Swift 5.9 以上）。不需要 Xcode 工程，纯 SwiftPM。
+| | |
+|---|---|
+| 遥控器 | Apple TV Siri Remote 一代、二代（**A1962**，PID `0x0266` / `0x026D`） |
+| 系统 | macOS 13 Ventura 及以上 |
+| 架构 | Release 包是 Apple Silicon（arm64）；Intel Mac 可从源码构建 |
+
+> A2854、A2540 等新代遥控器的输入报告格式不同，**不在支持范围内**。
+
+## 安装
+
+1. 到 [Releases](https://github.com/woaiCarlos/mac-sir/releases/latest) 下载 `mac-sir-1.0.0.zip`
+2. 解压，把 `mac-sir.app` 拖进「应用程序」
+3. 首次打开：在 Finder 里**右键**点图标，选「打开」
+
+也可以先在终端去掉隔离标记：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/mac-sir.app
+open /Applications/mac-sir.app
+```
+
+**为什么会被系统拦一下**：发布包是 ad-hoc 签名，没有 Apple 开发者证书，也没有经过公证。它不需要联网、不上传任何数据，源码就是这里这一份。
+
+### 首次启动
+
+菜单栏出现图标后，按引导给这几项权限：
+
+| 权限 | 用途 | 必需 |
+|---|---|---|
+| 输入监控 | 读遥控器的 HID 报告 | 是 |
+| 辅助功能 | 注入按键和鼠标事件 | 是 |
+| 蓝牙 | 读电量 | 否 |
+| 麦克风 / 语音识别 | 语音输入 | 否 |
+
+给完权限如果没反应，退出 App 再打开一次——输入监控的授权要重启进程才生效。
+
+## 使用
+
+1. 用系统蓝牙把遥控器配对（系统设置 → 蓝牙）
+2. 菜单栏图标 → 打开设置，在「指针」页调速度，在「映射」页改按键
+3. 想给某个键换动作：映射页点那一行的动作 → 选类型（按键 / 鼠标 / 快捷键 / 文本 / 脚本 / 系统动作 / App）
+4. 不知道某个键的 usage：用「诊断」页的按键学习，按一下就把原始 usage 打出来
+
+设置窗口的每个分区都能单独开关，默认只开了最基础的几项。
+
+## 从源码构建
+
+需要 macOS 13+、Xcode 命令行工具（Swift 5.9+），不需要 Xcode 工程。
 
 ```bash
 git clone https://github.com/woaiCarlos/mac-sir.git
@@ -30,27 +94,20 @@ cd mac-sir
 swift build -c release
 ```
 
-产物在 `.build/release/`：
-
-- `mac-sir` —— 菜单栏 app 的可执行文件
-- `remote-cli` —— 命令行调试工具
-- `remote-selftest` —— 自检
-- `mac-sir-hci-daemon` —— 特权抓包守护进程（可选）
-
-### 打成 .app
+打成 `.app`：
 
 ```bash
 scripts/build-app.sh
 open dist/mac-sir.app
 ```
 
-`build-app.sh` 用 ad-hoc 签名。想要稳定的签名身份（重建之后辅助功能、输入监控授权不被清掉），把身份名放进环境变量：
+脚本默认 ad-hoc 签名。想用本机已有的签名身份（重建后辅助功能 / 输入监控的授权不会被清掉）：
 
 ```bash
-A1962_SIGN_IDENTITY="Your Local Identity" scripts/build-app.sh
+A1962_SIGN_IDENTITY="你的本地签名身份" scripts/build-app.sh
 ```
 
-身份必须在登录钥匙串里，仓库里不带任何钥匙串或证书。
+仓库里不含任何钥匙串或证书。
 
 ### 自检
 
@@ -58,77 +115,77 @@ A1962_SIGN_IDENTITY="Your Local Identity" scripts/build-app.sh
 swift run -c release remote-selftest
 ```
 
-全部通过时最后一行是 `all N checks passed`，任何一项失败退出码非零。
+覆盖 HID 报告解码、指针滤波、手势判定、动作映射、配置迁移等纯逻辑。全部通过时最后一行是 `all N checks passed`。
 
-## 运行
+## 附加组件（可选）
 
-第一次打开时按引导给权限：
-
-- **辅助功能** —— 注入键盘/鼠标事件
-- **输入监控** —— 读遥控器的 HID 报告
-- **蓝牙** —— 读电量
-- **麦克风 / 语音识别** —— 只在用语音转写时需要
-
-权限在设置窗口的「权限」页里能看到状态并直接跳转系统设置。app 是菜单栏程序，没有 Dock 图标。
-
-## 可选组件
-
-### 虚拟声卡（语音转写用）
-
-语音转写要把遥控器麦克风的音频送进系统听写，需要一个 HAL 虚拟麦克风插件：
+### 虚拟麦克风（语音输入需要）
 
 ```bash
 scripts/build-driver.sh            # 构建 dist/A1962Audio.driver
-sudo scripts/install-driver.sh     # 装进 /Library/Audio/Plug-Ins/HAL 并重启 coreaudiod
+sudo scripts/install-driver.sh     # 装进 /Library/Audio/Plug-Ins/HAL
 sudo scripts/uninstall-driver.sh   # 卸载
 ```
 
-装上之后系统里多一个输入设备，app 的「语音」页可以让听写用它。不用语音功能就不必装。
+装好后系统里多一个音频输入设备，设置窗口「语音」页可以让系统听写用它。没有它，语音输入会退回用 Mac 自带麦克风。
 
 ### HCI 抓包守护进程（调试用）
 
 ```bash
-sudo scripts/install-hci-daemon.sh     # 安装 launchd 守护进程
-sudo scripts/uninstall-hci-daemon.sh   # 卸载
+sudo scripts/install-hci-daemon.sh
+sudo scripts/uninstall-hci-daemon.sh
 ```
 
-守护进程以 root 运行，按需调用 Apple 的 `packetlogger` 抓蓝牙包，抓到的数据通过 `/var/run/mac-sir/hci.sock` 交给 app 的 HCI 面板。没有这个守护进程，app 的其余功能照常工作。
+以 root 按需调用 Apple 的 `packetlogger` 抓蓝牙包，通过 `/var/run/mac-sir/hci.sock` 交给 App 的抓包面板。不装也不影响其他功能。
 
 ## 命令行
 
 `remote-cli` 用来单独验证链路，不启动界面：
 
 ```bash
-remote-cli                 # 监听并打印按键/触摸事件
+remote-cli                 # 监听并打印按键和触摸事件
 remote-cli --learn         # 打印每次按下的原始 usage，写映射表时用
 remote-cli --probe-hid     # 打印遥控器的原始 HID 报告
 remote-cli --battery 8     # 读 8 秒电量
 remote-cli --seconds 60    # 60 秒后退出
 ```
 
-完整参数见 `Sources/RemoteCLI/main.swift` 顶部。
+完整参数见 [`Sources/RemoteCLI/main.swift`](Sources/RemoteCLI/main.swift) 顶部。
 
-## 目录
+## 常见问题
 
-```
-Sources/RemoteCore/       协议解码、指针管线、映射、语音、权限（纯逻辑，可测）
-Sources/RemoteApp/        菜单栏 app 与设置窗口（SwiftUI）
-Sources/RemoteCLI/        命令行工具
-Sources/RemoteSelfTest/   自检
-Sources/RemoteHCIDaemon/  特权抓包守护进程
-AudioDriver/              HAL 虚拟麦克风插件（C）
-Resources/                app 图标
-scripts/                  构建、安装、抓包脚本
-```
+**提示"Apple 无法验证"／打不开**
 
-## 已知限制
+这是未公证的正常表现。右键 →「打开」，或者系统设置 → 隐私与安全性 → 点「仍要打开」。也可以用上面的 `xattr` 命令。
 
-- 触摸面的指针管线、手势手感需要真机调；不同 macOS 版本的注入行为可能不同。
-- 虚拟声卡是 ad-hoc 签名，重装系统或重建后要重新安装。
-- HCI 抓包依赖 Apple 的 `packetlogger`（Additional Tools for Xcode），没有它抓包功能不可用。
+**给了权限还是没反应**
+
+退出 App 再打开。输入监控的授权只在进程启动时读取。确认「权限」页里两项都是已授权。
+
+**遥控器连不上**
+
+先在系统蓝牙里配对并确认已连接；菜单栏面板「设备」里选中它。A1962 同时被系统 HID 和本 App 读取，不要同时开两个抓包工具。
+
+**语音输入没声音**
+
+需要先装虚拟麦克风（见上）。装好后在「语音」页确认设备已就绪。
+
+**更新版本后权限又要重新给**
+
+ad-hoc 签名的 App，每次重建 cdhash 都变，系统会当成新 App。用固定的签名身份构建（`A1962_SIGN_IDENTITY`）就不会。
+
+**支持别的 Apple TV 遥控器吗**
+
+不支持。只做 A1962 这一代。
+
+## Star History
+
+<a href="https://star-history.com/#woaiCarlos/mac-sir&Date">
+  <img src="https://api.star-history.com/svg?repos=woaiCarlos/mac-sir&type=Date" alt="Star History Chart" width="620">
+</a>
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。
+[MIT](LICENSE)。
 
 Apple TV、Siri Remote 是 Apple Inc. 的商标。本项目与 Apple 无关，未获其背书。
