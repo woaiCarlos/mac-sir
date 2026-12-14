@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" width="112" alt="mac-sir">
+<img src="Assets/logo.png" width="112" alt="mac-sir">
 
 # mac-sir
 
@@ -16,7 +16,7 @@
   <a href="https://github.com/woaiCarlos/mac-sir/releases"><img src="https://img.shields.io/github/downloads/woaiCarlos/mac-sir/total?style=flat-square" alt="Downloads"></a>
 </p>
 
-<img src="assets/screenshot.png" width="900" alt="mac-sir 设置窗口">
+<img src="Assets/screenshot.png" width="900" alt="mac-sir 设置窗口">
 
 </div>
 
